@@ -118,7 +118,7 @@ ol.curi li::before{content:counter(c);position:absolute;left:4px;top:6px;width:3
 .ep{border:1px solid var(--rosa);padding:6px 8px;font-size:12px;background:#030303}
 .ep b{font:20px 'Pirata One',serif;color:var(--bala);margin-right:6px}
 
-/* mural */
+/*  */
 .post{border:1px solid var(--rosa);margin-bottom:10px;background:#120810}
 .post .cab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:#030303;padding:4px 8px;font-size:11px;border-bottom:1px solid var(--rosa)}
 .post .cab b{color:var(--bala)}
@@ -357,7 +357,7 @@ const posts=[
  ['11/11/2026','Estreia!','Os 8 episódios chegaram de uma vez à Netflix.','https://www.netflix.com/tudum/articles/the-body-plot-release-date-news','Netflix Tudum','']
 ];
 /* mural: lê o Google Apps Script; se falhar, usa os posts fixos acima */
-const MURAL_URL=''; // cole aqui o endereço do Web App (termina em /exec)
+const MURAL_URL='https://script.google.com/macros/s/AKfycbzMgfwzC1-7EtwpbDFq3rKBsgfV_NfIxMdIMW71x-g8ZgWqnsHJkUBD2jUGZRPdfdeg/exec'; // cole aqui o endereço do Web App (termina em /exec)
 const linkOk=u=>/^https?:\/\//i.test(u||'');
 const fmt=d=>{const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('pt-BR')};
 const desenha=lista=>{document.getElementById('posts').innerHTML=lista.map(p=>`<article class="post">

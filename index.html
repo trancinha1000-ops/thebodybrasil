@@ -118,7 +118,7 @@ ol.curi li::before{content:counter(c);position:absolute;left:4px;top:6px;width:3
 .ep{border:1px solid var(--rosa);padding:6px 8px;font-size:12px;background:#030303}
 .ep b{font:20px 'Pirata One',serif;color:var(--bala);margin-right:6px}
 
-/*  */
+/* mural */
 .post{border:1px solid var(--rosa);margin-bottom:10px;background:#120810}
 .post .cab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:#030303;padding:4px 8px;font-size:11px;border-bottom:1px solid var(--rosa)}
 .post .cab b{color:var(--bala)}
@@ -200,7 +200,7 @@ footer{border:4px ridge var(--prata);margin-top:4px;background:#0b0507;padding:1
     <section id="sobre">
       <h2 class="brilho rosa"><small>parte I</small>A série</h2>
       <figure class="polaroid" style="max-width:720px;margin-inline:auto">
-        <img src="img/elenco-lions.jpg" alt="As garotas do time de dança Lions posando com medalhas na porta de um ônibus de excursão" width="807" height="540">
+        <img src="elenco-lions.jpg" alt="As garotas do time de dança Lions posando com medalhas na porta de um ônibus de excursão" width="807" height="540">
         <figcaption>as garotas do Lions, com medalha e tudo &middot; Foto: Divulgação/Netflix</figcaption>
       </figure>
       <p>Halloween de 2004, numa cidadezinha de Ontário, no Canadá. Uma iniciação do time de dança da escola católica St. Mark's dá muito errado, e, a partir daí, algumas garotas começam a ter visões que parecem proféticas. Milagre, possessão ou só adolescência? A cidade entra em pânico, a fofoca corre mais rápido que oração, e ninguém sai igual.</p>
@@ -323,11 +323,11 @@ const garotas=[
   sobre:'Sobrinha do padre e católica devota que segue todas as regras. Por isso mesmo, a decisão dela de entrar para o Lions pega todo mundo de surpresa.',
   atriz:'Do Arizona, ficou conhecida como Gina em High School Musical: The Musical: The Series, da Disney. Antes, esteve em Andi Mack, e depois em A Escola do Bem e do Mal, da Netflix.'}
 ];
-/* fotos extras da galeria: acrescente {src:'img/...', cred:'Divulgação/Netflix'} na lista de cada uma */
+/* fotos extras da galeria: acrescente {src:'nome-da-foto.jpg', cred:'Divulgação/Netflix'} na lista de cada uma */
 const galerias={anya:[],elise:[],lisbeth:[],maddie:[],grace:[]};
 document.getElementById('perfis').innerHTML=garotas.map(g=>`<a class="perfil" href="#personagem-${g.id}">
  <div class="tit">${g.p.split(' ')[0]} está online &#9679;</div>
- <div class="corpo"><img class="retrato" src="img/personagens/${g.id}.png" alt="Retrato de ${g.p}" width="72" height="97" loading="lazy">
+ <div class="corpo"><img class="retrato" src="${g.id}.png" alt="Retrato de ${g.p}" width="72" height="97" loading="lazy">
  <dl><dt>personagem</dt><dd>${g.p}</dd><dt>interpretada por</dt><dd>${g.a}</dd><dt>apelido</dt><dd><i>&ldquo;${g.ap}&rdquo;</i></dd></dl></div>
  <div class="rodape">escola: St. Mark's &middot; time: Lions</div><span class="ver">ver perfil completo &raquo;</span></a>`).join('');
 
@@ -400,11 +400,11 @@ const comuns=[...document.querySelectorAll('main>section:not(#pagina-personagem)
 function pagina(g){
  const nomes=[g.p,g.p.split(' ')[0],g.a].map(x=>x.toLowerCase());
  const notas=todos.filter(p=>nomes.some(n=>(p.titulo+' '+(p.texto||'')).toLowerCase().includes(n)));
- const fotos=[{src:`img/personagens/${g.id}.png`,cred:'Pôster de personagem &middot; Divulgação/Netflix'}].concat(galerias[g.id]||[]);
+ const fotos=[{src:`${g.id}.png`,cred:'Pôster de personagem &middot; Divulgação/Netflix'}].concat(galerias[g.id]||[]);
  const q=encodeURIComponent('"'+g.a+'"');
  return `<a class="voltar" href="#elenco">&laquo; voltar para personagens</a>
  <h2 class="brilho rosa"><small>perfil</small>${g.p}</h2>
- <div class="ficha-p"><img class="retrato-g" src="img/personagens/${g.id}.png" alt="Retrato de ${g.p}">
+ <div class="ficha-p"><img class="retrato-g" src="${g.id}.png" alt="Retrato de ${g.p}">
  <div><p class="destaque" style="font-weight:normal"><b>apelido:</b> <i>&ldquo;${g.ap}&rdquo;</i></p><p>${g.sobre}</p>
  <table class="ficha"><tr><td>Escola</td><td>St. Mark's</td></tr><tr><td>Time</td><td>Lions (dança)</td></tr><tr><td>Interpretada por</td><td>${g.a}</td></tr></table></div></div>
  <h3 style="color:var(--bala);margin:16px 0 4px">&#9825; Galeria</h3>

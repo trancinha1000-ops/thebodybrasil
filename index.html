@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Body Brasil :: fã-site não oficial</title>
+<meta name="claude:search" content="Fã-site brasileiro e não oficial da série The Body, feito com cara de site pessoal de 2004: fundo preto, strass prateado, glitter rosa, letra gótica, blinkies e contador de visitas. Traz sinopse, ficha, elenco em cards estilo perfil de Orkut e MySpace, curiosidades, mural de novidades estilo Fotolog e livro de visitas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--preto:#030303;--vinho:#914365;--rosa:#9c4c71;--bala:#f69bc3;--prata:#d1d8e0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--preto);color:#f3e6ec;font:14px/1.6 Verdana,Tahoma,Geneva,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(circle at 20% 30%,rgba(246,155,195,.9) 0 1px,transparent 1.5px),radial-gradient(circle at 70% 80%,rgba(255,255,255,.7) 0 1px,transparent 1.5px),radial-gradient(circle at 45% 60%,rgba(156,76,113,.9) 0 1px,transparent 1.5px);
+  background-size:37px 41px,53px 47px,29px 31px}
+a{color:var(--bala)}a:hover{color:#fff;background:var(--vinho)}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px dashed var(--bala);outline-offset:2px}
+
+/* ===== strass (CSS da Jess) ===== */
+@keyframes sparkle{0%,100%{filter:brightness(1) contrast(1.1)}50%{filter:brightness(1.35) contrast(1.3)}}
+.strass{background-color:#8e9eab;background-image:radial-gradient(circle at 35% 35%,#fff 0%,rgba(255,255,255,.8) 12%,transparent 25%),radial-gradient(circle at 65% 65%,rgba(255,255,255,.7) 0%,transparent 20%),radial-gradient(circle at 50% 50%,#e0e6ed 0%,#a3b1bf 55%,#4a5568 70%,#1a202c 75%,transparent 76%);background-size:14px 14px;border:1px solid #cbd5e0;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 10px rgba(0,0,0,.3);animation:sparkle 2.5s infinite ease-in-out}
+.strass-rosa{background-color:var(--vinho);background-image:radial-gradient(circle at 35% 35%,#fff 0%,rgba(255,255,255,.7) 12%,transparent 25%),radial-gradient(circle at 50% 50%,#ffd6e8 0%,#f69bc3 50%,#914365 70%,#2a0d1a 75%,transparent 76%);background-size:12px 12px}
+.brilho{font-family:'UnifrakturMaguntia','Pirata One',serif;color:transparent;background-color:#b8c6db;
+  background-image:radial-gradient(circle at 30% 30%,#fff 0%,transparent 25%),radial-gradient(circle at 70% 70%,#fff 0%,transparent 20%),radial-gradient(circle at 50% 50%,#f5f7fa 0%,#8e9eab 60%,#2c3e50 75%,transparent 78%);background-size:6px 6px;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px var(--prata);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)) drop-shadow(0 0 8px rgba(255,255,255,.6));animation:sparkle 2.5s infinite ease-in-out}
+.brilho.rosa{background-color:var(--bala);background-image:radial-gradient(circle at 30% 30%,#fff 0%,transparent 30%),radial-gradient(circle at 50% 50%,#ffe0ee 0%,#f69bc3 55%,#914365 75%,transparent 78%);-webkit-text-stroke:1px #ffd0e4;filter:drop-shadow(0 0 6px rgba(246,155,195,.8))}
+
+/* ===== splash ===== */
+#splash{position:fixed;inset:0;z-index:50;background:var(--preto);display:grid;place-items:center;padding:20px;text-align:center}
+#splash .box{max-width:460px;border:3px double var(--bala);padding:28px 22px;background:#0b0507}
+#splash h2{font-size:clamp(40px,10vw,64px);margin:0 0 8px;line-height:1.05}
+#splash p{margin:8px 0}
+.selo{display:inline-block;background:#ffd400;color:#000;font-weight:bold;padding:2px 8px;border:2px solid #000;font-family:Arial,sans-serif}
+.btn{display:inline-block;font:bold 15px Verdana,sans-serif;color:#fff;background:linear-gradient(#f69bc3,#914365 60%,#5b2340);border:2px outset #f69bc3;padding:10px 22px;min-height:44px;cursor:pointer;text-decoration:none;text-shadow:1px 1px 0 #000}
+.btn:active{border-style:inset}
+.btn.cinza{background:linear-gradient(#eee,#a3b1bf 60%,#4a5568);border-color:#d1d8e0;color:#030303;text-shadow:none}
+
+/* ===== moldura ===== */
+.wrap{max-width:1000px;margin:0 auto;padding:10px}
+header.topo{position:relative;border:4px ridge var(--prata);overflow:hidden}
+header.topo .faixa{height:22px}
+header.topo .miolo{background:linear-gradient(180deg,#1a0710,#030303 70%);padding:22px 14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(46px,11vw,96px);line-height:1}
+header .sub{font-family:'Pirata One',serif;font-size:clamp(20px,4vw,28px);color:var(--bala);letter-spacing:1px;margin:4px 0 6px}
+.aviso-top{display:inline-block;margin-top:6px;background:#030303;border:1px dashed var(--bala);padding:4px 10px;font-size:12px}
+.cruzes{color:var(--bala);letter-spacing:6px;font-size:18px;user-select:none}
+marquee,.marq{display:block;background:var(--vinho);color:#fff;border-block:2px solid var(--bala);font:bold 13px Verdana,sans-serif;padding:3px 0;white-space:nowrap;overflow:hidden}
+.marq span{display:inline-block;padding-left:100%;animation:corre 28s linear infinite}
+@keyframes corre{to{transform:translateX(-100%)}}
+
+.grade{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:10px;margin-top:10px}
+@media(max-width:820px){.grade{grid-template-columns:minmax(0,1fr)}.lado-d{order:3}}
+
+.caixa{background:#0d0609;border:2px solid var(--rosa);margin-bottom:10px}
+.caixa>h3{margin:0;font:bold 13px Verdana,sans-serif;color:#fff;padding:4px 8px;background:linear-gradient(90deg,var(--vinho),var(--rosa) 60%,#030303)}
+.caixa .in{padding:8px}
+nav ul{list-style:none;margin:0;padding:0}
+nav li a{display:block;padding:8px 6px;min-height:36px;text-decoration:none;border-bottom:1px dotted var(--rosa);font-weight:bold}
+nav li a::before{content:"\271E  ";color:var(--bala)}
+@media(max-width:820px){nav ul{display:flex;flex-wrap:wrap;gap:4px}nav li a{border:1px solid var(--rosa);padding:8px 10px}}
+
+.blinkie{display:block;width:150px;max-width:100%;height:20px;margin:4px auto;font:bold 10px/20px Verdana,sans-serif;text-align:center;color:#030303;border:1px solid #fff;overflow:hidden;white-space:nowrap}
+.blinkie.p{animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{background:#030303;color:var(--bala);border-color:var(--bala)}}
+.b1{background:var(--bala)}.b2{background:#d1d8e0}.b3{background:#9c4c71;color:#fff}.b4{background:linear-gradient(90deg,#f69bc3,#fff,#f69bc3)}
+
+.construcao{height:28px;background:repeating-linear-gradient(-45deg,#ffd400 0 12px,#030303 12px 24px);display:grid;place-items:center}
+.construcao b{background:#030303;color:#ffd400;padding:0 8px;font:bold 11px Verdana,sans-serif}
+
+/* ===== centro ===== */
+main section{background:#0d0609;border:2px solid var(--rosa);margin-bottom:12px;padding:14px}
+main h2{margin:0 0 10px;font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:normal}
+main h2 small{display:block;font:bold 11px Verdana,sans-serif;color:var(--bala);-webkit-text-fill-color:var(--bala);-webkit-text-stroke:0;filter:none}
+.divisor{text-align:center;color:var(--bala);margin:6px 0 12px;font-size:14px;letter-spacing:4px}
+.polaroid{background:#f3eee9;padding:8px 8px 6px;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--vinho);margin:4px 0 12px;color:#333}
+.polaroid figcaption{font:11px Verdana,sans-serif;padding-top:6px}
+.ficha{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+.ficha td{border:1px solid var(--rosa);padding:5px 8px;vertical-align:top}
+.ficha td:first-child{background:var(--vinho);color:#fff;font-weight:bold;width:34%}
+.destaque{background:var(--bala);color:#030303;padding:8px 10px;font-weight:bold;border:2px dashed #030303;outline:2px solid var(--bala)}
+.fonte{font-size:11px;color:#c9a3b5}
+
+/* perfis */
+.perfis{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.perfil{border:1px solid var(--bala);background:#160910}
+.perfil .tit{background:var(--rosa);color:#fff;font-weight:bold;padding:3px 6px;font-size:12px}
+.perfil .corpo{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:8px}
+.perfil{display:block;text-decoration:none;color:inherit;transition:transform .15s}
+a.perfil:hover{background:#2a0f1d;color:inherit;transform:rotate(-1deg) scale(1.02)}
+a.perfil:hover .tit{background:var(--bala);color:#030303}
+.perfil .ver{display:block;text-align:right;color:var(--bala);font-weight:bold;font-size:11px;padding:0 8px 6px}
+.retrato{width:72px;height:auto;filter:drop-shadow(0 0 6px rgba(246,155,195,.6))}
+.ficha-p{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:560px){.ficha-p{grid-template-columns:minmax(0,1fr)}.ficha-p .retrato-g{max-width:200px;margin:0 auto}}
+.retrato-g{width:100%;filter:drop-shadow(0 0 12px rgba(246,155,195,.7))}
+.galeria{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px}
+.galeria figure{flex:0 0 200px;scroll-snap-align:start;margin:0;background:#f3eee9;padding:6px 6px 4px;color:#333;box-shadow:3px 3px 0 var(--vinho)}
+.galeria figure:nth-child(even){transform:rotate(1.5deg)}
+.galeria img{width:100%;height:220px;object-fit:contain;background:#1a0710}
+.galeria figcaption{font-size:11px;padding-top:4px}
+.galeria .vazio{height:220px;display:grid;place-items:center;text-align:center;font:bold 12px Verdana,sans-serif;color:#030303}
+.atriz{border:3px double var(--bala);padding:12px;background:#160910;margin-top:12px}
+.atriz h3{margin:0 0 6px;font:normal 30px 'Pirata One',serif;color:var(--bala)}
+.voltar{display:inline-block;margin-bottom:10px}
+.avatar{width:72px;height:90px;border-radius:50%/45%;display:grid;place-items:center;font:28px 'UnifrakturMaguntia',serif;color:#fff;text-shadow:0 0 4px #000;outline:2px dotted var(--bala);outline-offset:2px}
+.perfil dl{margin:0;font-size:12px}.perfil dt{color:var(--bala);font-weight:bold}.perfil dd{margin:0 0 4px}
+.perfil .rodape{font-size:11px;padding:4px 8px;border-top:1px dotted var(--rosa);color:#c9a3b5}
+.adultos{margin-top:10px;font-size:13px}
+
+/* curiosidades */
+ol.curi{margin:0;padding-left:0;list-style:none;counter-reset:c}
+ol.curi li{counter-increment:c;padding:8px 8px 8px 44px;position:relative;border-bottom:1px dotted var(--rosa)}
+ol.curi li::before{content:counter(c);position:absolute;left:4px;top:6px;width:30px;height:30px;display:grid;place-items:center;font:20px 'Pirata One',serif;color:#030303;background:var(--bala);border-radius:50%}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin-top:12px}
+.ep{border:1px solid var(--rosa);padding:6px 8px;font-size:12px;background:#030303}
+.ep b{font:20px 'Pirata One',serif;color:var(--bala);margin-right:6px}
+
+/* mural */
+.post{border:1px solid var(--rosa);margin-bottom:10px;background:#120810}
+.post .cab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:#030303;padding:4px 8px;font-size:11px;border-bottom:1px solid var(--rosa)}
+.post .cab b{color:var(--bala)}
+.post .txt{padding:8px 10px}
+.post .txt h4{margin:0 0 4px;font-size:15px;color:#fff}
+.post .com{font-size:11px;padding:4px 10px 8px;color:#c9a3b5}
+.tag-sens{display:inline-block;background:#030303;border:1px solid #ffd400;color:#ffd400;font-size:10px;padding:0 4px;margin-left:4px}
+
+/* rodapé */
+footer{border:4px ridge var(--prata);margin-top:4px;background:#0b0507;padding:14px;text-align:center}
+.cont{display:inline-flex;gap:2px;margin:6px 0}
+.cont span{width:22px;height:30px;display:grid;place-items:center;background:linear-gradient(#333,#000 50%,#222);color:#7CFC00;font:bold 18px 'Courier New',monospace;border:1px solid #666}
+.livro{max-width:560px;margin:10px auto;text-align:left}
+.livro label{display:block;font-weight:bold;font-size:12px;margin-top:6px;color:var(--bala)}
+.livro input,.livro textarea{width:100%;font:16px Verdana,sans-serif;background:#fff;color:#030303;border:2px inset #d1d8e0;padding:6px}
+.livro textarea{min-height:70px}
+.recados{max-width:560px;margin:8px auto;text-align:left}
+.recado{border:1px dashed var(--rosa);padding:6px 8px;margin:6px 0;font-size:13px;background:#160910}
+.recado b{color:var(--bala)}
+.legal{font-size:11px;color:#c9a3b5;max-width:720px;margin:12px auto 0;line-height:1.5}
+.apoie{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.small{font-size:11px;color:#c9a3b5}
+.pix{max-width:560px;margin:14px auto;border:3px double var(--bala);padding:12px;background:#160910}
+.pix code{display:block;background:#fff;color:#030303;font:bold 14px 'Courier New',monospace;padding:8px;border:2px inset #d1d8e0;overflow-wrap:anywhere;user-select:all}
+.btn.ig{background:linear-gradient(#ffd0e4,#f69bc3 40%,#914365);font-size:13px;padding:8px 14px}
+.botoes{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="splash" role="dialog" aria-modal="true" aria-labelledby="sp-t">
+  <div class="box">
+    <div class="cruzes">&#10014; &#9825; &#10014; &#9825; &#10014;</div>
+    <h2 id="sp-t" class="brilho rosa">The Body Brasil</h2>
+    <p><span class="selo">A16</span> Conteúdo para maiores de 16 anos</p>
+    <p>Este é um <b>fã-site não oficial</b>, feito por fã, para fãs. Sem vínculo com a Netflix ou com a produção da série.</p>
+    <p class="small">Melhor visualizado em 1024x768 com Internet Explorer 6. Brincadeira, funciona em qualquer coisa. &#9733;</p>
+    <p><button class="btn" id="entrar">&#10022; ENTRAR &#10022;</button></p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="topo" id="topo">
+  <div class="faixa strass" aria-hidden="true"></div>
+  <div class="miolo">
+    <div class="cruzes" aria-hidden="true">&#10014; &#10014; &#10014; &#10022; &#10014; &#10014; &#10014;</div>
+    <h1 class="brilho">The Body Brasil</h1>
+    <p class="sub">o seu santuário de fã da série, desde 2026 (mas com alma de 2004)</p>
+    <span class="aviso-top">&#9888; fã-site <b>não oficial</b> &middot; sem fins lucrativos &middot; contém spoilers leves</span>
+    <p style="margin:10px 0 0"><a class="btn ig" href="https://www.instagram.com/the_bodybrasil/" rel="noopener">&#9825; siga @the_bodybrasil</a></p>
+  </div>
+  <div class="faixa strass-rosa strass" aria-hidden="true"></div>
+</header>
+
+<div class="marq" aria-label="Avisos"><span>&#10022; 2ª temporada CONFIRMADA!!! &#10022; bem-vindas ao The Body Brasil &#10022; assine o livro de visitas lá embaixo &#10022; site em construção, volte sempre &#10022; &lt;3 &#10022;</span></div>
+
+<div class="grade">
+
+  <aside class="lado-e">
+    <div class="caixa"><h3>&#9825; menu</h3><div class="in">
+      <nav><ul>
+        <li><a href="#sobre">a série</a></li>
+        <li><a href="#elenco">personagens</a></li>
+        <li><a href="#curiosidades">curiosidades</a></li>
+        <li><a href="#mural">mural</a></li>
+        <li><a href="#livro">livro de visitas</a></li>
+      </ul></nav>
+    </div></div>
+    <div class="caixa"><h3>&#9825; status</h3><div class="in small">
+      <p style="margin:0">&#9679; <span style="color:#7CFC00">online</span><br>humor: obcecada<br>ouvindo: trilha de 2004<br>atualizado: <span id="hoje">14/12/2026</span></p>
+    </div></div>
+    <div class="construcao"><b>EM CONSTRUÇÃO</b></div>
+  </aside>
+
+  <main>
+
+    <section id="sobre">
+      <h2 class="brilho rosa"><small>parte I</small>A série</h2>
+      <figure class="polaroid" style="max-width:720px;margin-inline:auto">
+        <img src="img/elenco-lions.jpg" alt="As garotas do time de dança Lions posando com medalhas na porta de um ônibus de excursão" width="807" height="540">
+        <figcaption>as garotas do Lions, com medalha e tudo &middot; Foto: Divulgação/Netflix</figcaption>
+      </figure>
+      <p>Halloween de 2004, numa cidadezinha de Ontário, no Canadá. Uma iniciação do time de dança da escola católica St. Mark's dá muito errado, e, a partir daí, algumas garotas começam a ter visões que parecem proféticas. Milagre, possessão ou só adolescência? A cidade entra em pânico, a fofoca corre mais rápido que oração, e ninguém sai igual.</p>
+      <p>A criadora, Quinn Shephard, descreve o tom como <i>gritty camp</i> e diz que queria falar da adolescência feminina como uma experiência religiosa. É exatamente isso: glitter, culpa católica, celular de flip e muito drama.</p>
+      <table class="ficha">
+        <tr><td>Onde ver</td><td>Netflix</td></tr>
+        <tr><td>Estreia</td><td>11 de novembro de 2026 (temporada completa)</td></tr>
+        <tr><td>Episódios</td><td>8</td></tr>
+        <tr><td>Criação</td><td>Quinn Shephard (co-showrunner: Gina Gammell)</td></tr>
+        <tr><td>Produção</td><td>North Road e Felix Culpa (de Riley Keough e Gina Gammell)</td></tr>
+        <tr><td>Classificação</td><td>A16: conteúdo sexual, drogas, linguagem imprópria</td></tr>
+      </table>
+      <p class="destaque">&#10022; 2ª TEMPORADA CONFIRMADA! A Netflix renovou a série em 2 de dezembro de 2026. Ainda não há data de estreia. &#10022;</p>
+      <p class="fonte">Fontes: <a href="https://www.netflix.com/tudum/articles/the-body-plot-release-date-news" rel="noopener">Netflix Tudum</a>, <a href="https://www.thewrap.com/creative-content/tv-shows/the-body-renewed-season-2-netflix/" rel="noopener">TheWrap</a>. Resumo escrito pelo site.</p>
+    </section>
+
+    <div class="divisor" aria-hidden="true">&#10014; &#9825; &#10014; &#9825; &#10014;</div>
+
+    <section id="elenco">
+      <h2 class="brilho rosa"><small>parte II</small>Personagens</h2>
+      <p>As cinco garotas do centro da história, em versão &ldquo;perfil&rdquo;. Clique numa delas para ver galeria, notícias e conhecer a atriz. Os apelidos vêm dos pôsteres de personagem, em tradução livre nossa.</p>
+      <div class="perfis" id="perfis"></div>
+      <div class="adultos caixa"><h3>&#9825; os adultos (e o irmão)</h3><div class="in" id="adultos"></div></div>
+      <p class="fonte">Elenco conferido no <a href="https://www.netflix.com/tudum/articles/the-body-plot-release-date-news" rel="noopener">Netflix Tudum</a>. Retratos: pôsteres de personagem, Divulgação/Netflix.</p>
+    </section>
+
+    <section id="pagina-personagem" hidden></section>
+
+    <div class="divisor" aria-hidden="true">&#10014; &#9825; &#10014; &#9825; &#10014;</div>
+
+    <section id="curiosidades">
+      <h2 class="brilho rosa"><small>parte III</small>Curiosidades</h2>
+      <ol class="curi" id="curi"></ol>
+      <h3 style="margin:16px 0 0;color:var(--bala)">Os 8 episódios (títulos originais)</h3>
+      <div class="eps" id="eps"></div>
+      <p class="fonte">Títulos em português: estamos conferindo no app. Fontes: <a href="https://www.tvmaze.com/shows/87480/the-body/episodes" rel="noopener">TVmaze</a>, <a href="https://www.thepinknews.com/2026/01/16/everything-we-know-about-the-body-netflix/" rel="noopener">PinkNews</a>, <a href="https://www.netflix.com/tudum/articles/the-body-plot-release-date-news" rel="noopener">Tudum</a>.</p>
+    </section>
+
+    <div class="divisor" aria-hidden="true">&#10014; &#9825; &#10014; &#9825; &#10014;</div>
+
+    <section id="mural">
+      <h2 class="brilho rosa"><small>parte IV</small>Mural de novidades</h2>
+      <p class="small" id="mural-at">notícias resumidas com link para a fonte original</p>
+      <div id="posts"></div>
+    </section>
+
+  </main>
+
+  <aside class="lado-d">
+    <div class="caixa"><h3>&#9825; blinkies</h3><div class="in">
+      <span class="blinkie b1 p">&#10022; 2ª TEMPORADA!! &#10022;</span>
+      <span class="blinkie b2">eu sobrevivi ao halloween 04</span>
+      <span class="blinkie b3 p">team lions &#9825;</span>
+      <span class="blinkie b4">católica em recuperação</span>
+      <span class="blinkie b1">flip phone forever</span>
+      <span class="blinkie b3">visões &gt; aula de química</span>
+    </div></div>
+    <div class="caixa"><h3>&#9825; web ring</h3><div class="in small" style="text-align:center">
+      &laquo; anterior &middot; <b>fã-sites BR</b> &middot; próximo &raquo;<br>(quer entrar? assina o livro!)
+    </div></div>
+    <div class="caixa strass" style="height:60px" aria-hidden="true"></div>
+  </aside>
+
+</div>
+
+<footer id="livro">
+  <div class="cruzes" aria-hidden="true">&#10014; &#10014; &#10014;</div>
+  <p style="margin:4px 0"><b>Você já entrou aqui</b></p>
+  <div class="cont" id="cont" aria-live="polite"></div>
+  <p class="small" style="margin:0">vez(es) neste navegador</p>
+
+  <h2 class="brilho rosa" style="font-size:38px;margin:16px 0 4px;font-weight:normal">Livro de visitas</h2>
+  <form class="livro" id="form">
+    <label for="nome">Nome ou apelido</label>
+    <input id="nome" maxlength="40" required autocomplete="nickname">
+    <label for="msg">Recado</label>
+    <textarea id="msg" maxlength="400" required></textarea>
+    <input id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <p class="small">Seu recado aparece aqui depois de aprovado. Guardamos só o nome e o recado. Não escreva e-mail, telefone ou dados pessoais.</p>
+    <button class="btn" type="submit" id="enviar">&#9825; assinar</button>
+    <p class="small" id="form-status" aria-live="polite"></p>
+  </form>
+  <div class="recados" id="recados"></div>
+
+  <div class="pix">
+    <h2 class="brilho rosa" style="font-size:34px;margin:6px 0;font-weight:normal">Ajude a disseminar a palavra</h2>
+    <p style="margin:0 0 6px">Colabore com o The Body Brasil pelo Pix. Chave aleatória, copia e cola:</p>
+    <code id="pix-chave">d371e1b0-04ff-4341-9304-dc954429ee6a</code>
+    <p style="margin:8px 0 0"><button class="btn" type="button" id="pix-copiar">&#10022; copiar chave Pix</button></p>
+    <p class="small" id="pix-status" aria-live="polite"></p>
+    <p class="small">As colaborações ajudam a manter o domínio e a hospedagem. Nada de venda de produtos da série.</p>
+  </div>
+  <p style="margin:12px 0"><b>Nossa rede oficial:</b> <a href="https://www.instagram.com/the_bodybrasil/" rel="noopener">@the_bodybrasil no Instagram</a></p>
+
+  <p class="legal">Este é um site de fãs, sem fins lucrativos e sem vínculo com a Netflix, North Road, Felix Culpa ou o elenco de The Body. The Body e todo o material relacionado pertencem aos seus respectivos donos. Imagens e trechos são usados apenas para comentário e divulgação, com crédito. Se você é detentor de algum direito e quer que algo seja removido, escreva para o contato do site e retiramos em até 48 horas.</p>
+  <p class="small">thebodybrasil.com.br &middot; feito à mão com &#9825; e muito strass &middot; <a href="#topo">voltar ao topo</a></p>
+</footer>
+
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ls=null;try{ls=window.localStorage;ls.setItem('_t','1')}catch(e){ls=null}
+
+const garotas=[
+ {id:'anya',ig:'',p:'Anya Butler',a:'Kristina Bogic',ap:'Nossa Senhora do Conflito Perpétuo',
+  sobre:'Capitã do time de dança Lions e a garota mais popular da St. Mark\'s. Veterana, de família rica e com namorado do time de natação, ela vive em guerra entre o que deseja e o que a fé católica permite.',
+  atriz:'Australiana, atriz, cantora e dançarina. Ganhou um concurso de talentos aos 12 anos e estrelou a série australiana Playing Gracie Darling. The Body é o primeiro grande papel dela em Hollywood, e o primeiro com sotaque americano.'},
+ {id:'elise',ig:'saraboustanyyy',p:'Elise Zakaria',a:'Sara Boustany',ap:'Aquela cujo coração não vacila',
+  sobre:'Melhor amiga de Anya e cocapitã do Lions. O braço direito fiel, com sentimentos pela amiga que talvez não sejam só de amizade.',
+  atriz:'Nascida no Líbano, mudou-se para Los Angeles na adolescência. Estreou na TV como Miranda em PEN15 e esteve no filme Hello Beautiful. The Body é o primeiro papel principal dela.'},
+ {id:'lisbeth',ig:'geena_meszaros',p:'Lisbeth Anderson',a:'Geena Meszaros',ap:'A serpente no jardim',
+  sobre:'A outsider que faria tudo para entrar no Lions e no mundo de Anya. O passado complicado e a mãe religiosa ao extremo ameaçam esse sonho.',
+  atriz:'Esteve em Wayward, suspense psicológico da Netflix sobre adolescência feminina, e em High School, do Prime Video. Ela chamou Lisbeth de a personagem dos sonhos.'},
+ {id:'maddie',ig:'shirleylchen',p:'Maddie Delaney',a:'Shirley Chen',ap:'A discípula da verdade sagrada',
+  sobre:'A integrante mais doce do Lions. Uma lesão no pé a tira dos treinos bem antes de uma competição importante.',
+  atriz:'Formada em Harvard em 2022 e atuando há mais de uma década. Interpretou a Sandra Oh jovem em Quiz Lady e estrelou os filmes Didi e Slanted.'},
+ {id:'grace',ig:'sofiawylie',p:'Grace Franklin',a:'Sofia Wylie',ap:'A padroeira do sacrifício',
+  sobre:'Sobrinha do padre e católica devota que segue todas as regras. Por isso mesmo, a decisão dela de entrar para o Lions pega todo mundo de surpresa.',
+  atriz:'Do Arizona, ficou conhecida como Gina em High School Musical: The Musical: The Series, da Disney. Antes, esteve em Andi Mack, e depois em A Escola do Bem e do Mal, da Netflix.'}
+];
+/* fotos extras da galeria: acrescente {src:'img/...', cred:'Divulgação/Netflix'} na lista de cada uma */
+const galerias={anya:[],elise:[],lisbeth:[],maddie:[],grace:[]};
+document.getElementById('perfis').innerHTML=garotas.map(g=>`<a class="perfil" href="#personagem-${g.id}">
+ <div class="tit">${g.p.split(' ')[0]} está online &#9679;</div>
+ <div class="corpo"><img class="retrato" src="img/personagens/${g.id}.png" alt="Retrato de ${g.p}" width="72" height="97" loading="lazy">
+ <dl><dt>personagem</dt><dd>${g.p}</dd><dt>interpretada por</dt><dd>${g.a}</dd><dt>apelido</dt><dd><i>&ldquo;${g.ap}&rdquo;</i></dd></dl></div>
+ <div class="rodape">escola: St. Mark's &middot; time: Lions</div><span class="ver">ver perfil completo &raquo;</span></a>`).join('');
+
+const adultos=[['Father Franklin','Nnamdi Asomugha'],['Catherine Anderson','Louisa Krause'],['Leo Anderson','Jackson Kelly'],['Coach Miller','Gabby Windey'],['Theresa Franklin','Ashley Madekwe']];
+document.getElementById('adultos').innerHTML=adultos.map(([p,a])=>`&#10014; <b>${p}</b>: ${a}`).join('<br>');
+
+const curi=[
+ 'The Body foi o primeiro roteiro de TV de Quinn Shephard, escrito quando ela tinha 20 e poucos anos. Ela chama de sua história "mais pessoal".',
+ 'Inspirações citadas pela criadora: Carrie, Garota Infernal, Almas Gêmeas, Meninas Malvadas e As Bruxas de Salém.',
+ 'O tom, nas palavras dela, é "gritty camp": exagerado e sujo ao mesmo tempo.',
+ 'Tudo acontece numa única noite de Halloween, em 2004. Por isso os flip phones, o glitter e os fones com fio.',
+ 'O interior da escola St. Mark\'s foi gravado no Wycliffe College, em Ontário. A igreja é a St. Olave\'s.',
+ 'A mansão Valley Halla, também em Ontário, virou a "Devil\'s House" da série.',
+ 'Riley Keough, produtora pela Felix Culpa, já tinha trabalhado com Shephard em Under the Bridge.',
+ 'Em três semanas, a série somou 20,3 milhões de visualizações e chegou ao nº 1 entre as séries em inglês da Netflix.'
+];
+document.getElementById('curi').innerHTML=curi.map(t=>`<li>${t}</li>`).join('');
+
+const eps=['Slutty God','Jesus. Literally','Unholy Thoughts','I Saw Grace Franklin with the Devil','Faking It','Star Quality','Holy Trinity','Coming Out'];
+document.getElementById('eps').innerHTML=eps.map((t,i)=>`<div class="ep"><b>${i+1}</b>${t}</div>`).join('');
+
+const posts=[
+ ['14/12/2026','The Body Brasil no ar!','Primeira versão do site, ainda em construção. Volte sempre, assine o livro de visitas e manda sugestão de curiosidade.','',''],
+ ['02/12/2026','2ª temporada confirmada','A Netflix renovou The Body para uma segunda temporada. Ainda não há data nem detalhes da história.','https://www.tvline.com/2333169/the-body-renewed-season-2-netflix','TVLine',''],
+ ['25/11/2026','20,3 milhões de visualizações','Em três semanas, a série chegou a 20,3 milhões de visualizações e foi a série em inglês mais vista da Netflix na segunda semana, com 9,5 milhões.','https://www.thewrap.com/creative-content/tv-shows/the-body-renewed-season-2-netflix/','TheWrap',''],
+ ['18/11/2026','Petição contra a série','Uma petição online passou de 100 mil assinaturas pedindo a retirada da série por causa do conteúdo religioso. A Netflix não respondeu publicamente.','https://www.infobae.com/entretenimiento/2026/11/18/mas-de-100-mil-personas-exigen-cancelar-the-body-la-serie-de-netflix-que-divide-opiniones-por-su-contenido-religioso/','Infobae','1'],
+ ['11/11/2026','Estreia!','Os 8 episódios chegaram de uma vez à Netflix.','https://www.netflix.com/tudum/articles/the-body-plot-release-date-news','Netflix Tudum','']
+];
+/* mural: lê o Google Apps Script; se falhar, usa os posts fixos acima */
+const MURAL_URL=''; // cole aqui o endereço do Web App (termina em /exec)
+const linkOk=u=>/^https?:\/\//i.test(u||'');
+const fmt=d=>{const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('pt-BR')};
+const desenha=lista=>{document.getElementById('posts').innerHTML=lista.map(p=>`<article class="post">
+ <div class="cab"><span><b>${p.tipo==='auto'?'robô de notícias':'thebodybrasil'}</b> postou</span><span>${fmt(p.data)}</span></div>
+ <div class="txt"><h4>${esc(p.titulo)}${p.sensivel?'<span class="tag-sens">tema sensível</span>':''}</h4>${p.texto?`<p style="margin:0">${esc(p.texto)}</p>`:''}</div>
+ <div class="com">${linkOk(p.link)?`fonte: <a href="${esc(p.link)}" rel="noopener">${esc(p.fonte||'ler matéria')}</a> &middot; `:''}&#9825; comentários em breve</div></article>`).join('')};
+const fixos=posts.map(([d,t,x,u,f,s])=>{const [dd,mm,aa]=d.split('/');return{data:`${aa}-${mm}-${dd}T12:00:00`,titulo:t,texto:x,link:u,fonte:f,sensivel:!!s,tipo:'manual'}});
+let todos=fixos;
+desenha(fixos);
+if(MURAL_URL){fetch(MURAL_URL).then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.posts)&&j.posts.length){todos=j.posts;desenha(j.posts);rota();document.getElementById('mural-at').textContent='atualizado automaticamente em '+fmt(j.atualizado)}}).catch(()=>{})}
+
+/* contador */
+let n=1;try{if(ls){n=(+ls.getItem('tbb_visitas')||0)+1;ls.setItem('tbb_visitas',n)}}catch(e){}
+document.getElementById('cont').innerHTML=String(n).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('');
+
+/* livro de visitas: envia para a planilha (Apps Script) e mostra só os aprovados */
+const KEY='tbb_recados';
+const ler=()=>{try{return JSON.parse(ls&&ls.getItem(KEY)||'[]')}catch(e){return[]}};
+const exemplo=[{n:'Lions4ever',m:'amei o site!!! parece meu fotolog de 2005 kkkk',d:'exemplo'}];
+const pinta=r=>{document.getElementById('recados').innerHTML=r.map(x=>`<div class="recado"><b>${esc(x.n)}</b> <span class="small">${esc(x.d)}</span><br>${esc(x.m)}</div>`).join('')};
+const mostra=()=>{
+ if(!MURAL_URL){const r=ler();pinta((r.length?r:exemplo).slice().reverse());return}
+ fetch(MURAL_URL+'?tipo=recados').then(r=>r.json()).then(j=>{const l=(j&&j.recados)||[];pinta(l.length?l.map(x=>({n:x.nome,m:x.recado,d:fmt(x.data)})):[{n:'The Body Brasil',m:'Seja a primeira pessoa a assinar o livro!',d:''}])}).catch(()=>pinta(exemplo))};
+mostra();
+const st=document.getElementById('form-status');
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+ const nome=document.getElementById('nome'),msg=document.getElementById('msg'),bt=document.getElementById('enviar');
+ const dado={nome:nome.value.trim(),recado:msg.value.trim(),site:document.getElementById('site').value};
+ if(!MURAL_URL){const r=ler();r.push({n:dado.nome,m:dado.recado,d:new Date().toLocaleDateString('pt-BR')});
+  try{ls&&ls.setItem(KEY,JSON.stringify(r.slice(-30)))}catch(x){}msg.value='';mostra();st.textContent='Prévia: recado salvo só neste navegador.';return}
+ bt.disabled=true;st.textContent='enviando...';
+ fetch(MURAL_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dado)})
+  .then(()=>{msg.value='';st.textContent='Recado enviado! Ele aparece aqui depois de aprovado. \u2661'})
+  .catch(()=>{st.textContent='Não deu para enviar agora. Tenta de novo daqui a pouco?'})
+  .finally(()=>{bt.disabled=false})});
+
+/* páginas das personagens (#personagem-anya etc.) */
+const pg=document.getElementById('pagina-personagem');
+const comuns=[...document.querySelectorAll('main>section:not(#pagina-personagem),main>.divisor')];
+function pagina(g){
+ const nomes=[g.p,g.p.split(' ')[0],g.a].map(x=>x.toLowerCase());
+ const notas=todos.filter(p=>nomes.some(n=>(p.titulo+' '+(p.texto||'')).toLowerCase().includes(n)));
+ const fotos=[{src:`img/personagens/${g.id}.png`,cred:'Pôster de personagem &middot; Divulgação/Netflix'}].concat(galerias[g.id]||[]);
+ const q=encodeURIComponent('"'+g.a+'"');
+ return `<a class="voltar" href="#elenco">&laquo; voltar para personagens</a>
+ <h2 class="brilho rosa"><small>perfil</small>${g.p}</h2>
+ <div class="ficha-p"><img class="retrato-g" src="img/personagens/${g.id}.png" alt="Retrato de ${g.p}">
+ <div><p class="destaque" style="font-weight:normal"><b>apelido:</b> <i>&ldquo;${g.ap}&rdquo;</i></p><p>${g.sobre}</p>
+ <table class="ficha"><tr><td>Escola</td><td>St. Mark's</td></tr><tr><td>Time</td><td>Lions (dança)</td></tr><tr><td>Interpretada por</td><td>${g.a}</td></tr></table></div></div>
+ <h3 style="color:var(--bala);margin:16px 0 4px">&#9825; Galeria</h3>
+ <div class="galeria">${fotos.map(f=>`<figure><img src="${f.src}" alt="${g.p}" loading="lazy"><figcaption>${f.cred}</figcaption></figure>`).join('')}
+ ${fotos.length<3?'<figure><div class="vazio strass-rosa strass"><span style="background:#fff;padding:2px 6px">mais fotos em breve</span></div><figcaption>&nbsp;</figcaption></figure>':''}</div>
+ <h3 style="color:var(--bala);margin:16px 0 4px">&#9825; Notícias sobre ${g.p.split(' ')[0]}</h3>
+ ${notas.length?notas.map(p=>`<div class="recado"><b>${esc(fmt(p.data))}</b> &middot; ${linkOk(p.link)?`<a href="${esc(p.link)}" rel="noopener">${esc(p.titulo)}</a>`:esc(p.titulo)}${p.fonte?` <span class="small">(${esc(p.fonte)})</span>`:''}</div>`).join(''):`<p class="small">Ainda não temos notícias só sobre ela. Enquanto isso, veja <a href="https://news.google.com/search?q=${q}&hl=pt-BR" rel="noopener">o que estão falando de ${g.a} no Google Notícias</a>.</p>`}
+ <div class="atriz"><h3>Conheça ${g.a}</h3><p style="margin:0 0 8px">${g.atriz}</p>
+ <p class="botoes"><a class="btn" href="https://www.imdb.com/find/?q=${encodeURIComponent(g.a)}" rel="noopener">filmografia no IMDb</a>${g.ig?`<a class="btn ig" href="https://www.instagram.com/${g.ig}/" rel="noopener">Instagram @${g.ig}</a>`:''}</p>
+ <p class="fonte">Fontes: <a href="https://www.marieclaire.com/culture/tv-shows/the-body-cast/" rel="noopener">Marie Claire</a>, <a href="https://www.tvinsider.com/swooon/gallery/the-body-cast-guide-actors-characters-details-netflix/" rel="noopener">TV Insider</a>. Texto resumido pelo site.</p></div>`;
+}
+function rota(){
+ const m=location.hash.match(/^#personagem-([a-z]+)$/);const g=m&&garotas.find(x=>x.id===m[1]);
+ if(g){pg.innerHTML=pagina(g);pg.hidden=false;comuns.forEach(e=>e.hidden=true);document.title=g.p+' :: The Body Brasil';pg.scrollIntoView()}
+ else if(!pg.hidden){pg.hidden=true;comuns.forEach(e=>e.hidden=false);document.title='The Body Brasil :: fã-site não oficial';const alvo=location.hash&&document.getElementById(location.hash.slice(1));if(alvo)alvo.scrollIntoView()}
+}
+addEventListener('hashchange',rota);rota();
+
+/* pix copia e cola */
+document.getElementById('pix-copiar').addEventListener('click',()=>{
+ const k=document.getElementById('pix-chave').textContent.trim(),st=document.getElementById('pix-status');
+ const ok=()=>{st.textContent='Chave copiada! Cole no app do seu banco. Obrigada \u2661'};
+ const manual=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('pix-chave'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);st.textContent='A chave está selecionada: copie com Ctrl+C (ou segure e copie no celular).'};
+ try{navigator.clipboard.writeText(k).then(ok,manual)}catch(e){manual()}});
+
+/* splash */
+const sp=document.getElementById('splash');
+let visto=false;try{visto=sessionStorage.getItem('tbb_entrou')==='1'}catch(e){}
+if(visto)sp.remove();else{document.getElementById('entrar').focus();
+ document.getElementById('entrar').addEventListener('click',()=>{try{sessionStorage.setItem('tbb_entrou','1')}catch(e){}sp.remove()});}
+
+const h=new Date();document.getElementById('hoje').textContent=h.toLocaleDateString('pt-BR');
+}
+</script>
+</body>
+</html>

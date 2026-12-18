@@ -9,6 +9,8 @@
  *  3. Publica um endereço (Web App) que devolve em JSON as notícias marcadas
  *     como "mostrar" + os posts escritos à mão na aba "manuais".
  *  O site lê esse endereço e monta o mural.
+ *  5. Busca entrevistas no YouTube (aba "entrevistas") para a seção Entrevistas do site.
+ *     Precisa do serviço "YouTube Data API v3" ativado no editor (veja LEIAME).
  *  4. Recebe os recados do livro de visitas na aba "recados". Cada recado só
  *     aparece no site depois que você marca a caixa "aprovado".
  *
@@ -38,6 +40,28 @@ const PALAVRAS = [
 const MOSTRAR_AUTOMATICO = true; // false = cada notícia nova entra oculta até você marcar "mostrar"
 const MAX_NO_SITE = 20;          // quantos posts o site recebe
 
+// Entrevistas no YouTube: cada linha vira uma busca. Pessoa = nome exibido no site.
+const ENTREVISTAS = [
+  { pessoa: 'Quinn Shephard', busca: 'Quinn Shephard interview' },
+  { pessoa: 'Sara Boustany',  busca: 'Sara Boustany interview' },
+  { pessoa: 'Kristina Bogic', busca: 'Kristina Bogic interview' }
+];
+// Filtro de canais: o YouTube não informa o selo de verificado pela API, então o script
+// aceita um vídeo se o canal estiver na lista abaixo OU se for um canal grande
+// (MIN_INSCRITOS ou mais) das categorias de entretenimento, cinema, pessoas ou notícias.
+const CANAIS_CONFIAVEIS = [
+  'Netflix', 'Netflix Brasil', 'Still Watching Netflix', 'Tudum', 'Variety', 'The Hollywood Reporter',
+  'Entertainment Tonight', 'E! News', 'Vanity Fair', 'Teen Vogue', 'Vogue', 'Glamour', 'ELLE', 'Cosmopolitan',
+  'Harper\'s BAZAAR', 'W Magazine', 'Interview Magazine', 'Collider', 'Collider Interviews', 'Screen Rant',
+  'ScreenSlam', 'Deadline', 'IGN', 'BuzzFeed Celeb', 'PopBuzz', 'Capital FM', 'Access Hollywood', 'People',
+  'Just Jared', 'TV Insider', 'Omelete', 'AdoroCinema', 'Papel Pop', 'Pipoca Moderna', 'Gshow'
+];
+const MIN_INSCRITOS = 100000;
+const CATEGORIAS_OK = ['24', '1', '22', '25']; // entretenimento, cinema, pessoas e blogs, notícias
+
+const ENTREVISTAS_AUTOMATICO = true; // false = cada vídeo novo entra oculto até você marcar "mostrar"
+const MAX_ENTREVISTAS_NO_SITE = 30;
+
 // ===== NÃO PRECISA MEXER DAQUI PARA BAIXO =====
 const ABA_NOTICIAS = 'noticias';
 const ABA_MANUAIS = 'manuais';
@@ -48,6 +72,8 @@ const COLS_RECADOS = ['data', 'nome', 'recado', 'aprovado'];
 const MAX_RECADOS_POR_HORA = 30; // trava contra spam
 const MAX_RECADOS_NO_SITE = 30;
 const CAIXAS = ['mostrar', 'sensivel', 'aprovado'];
+const ABA_ENTREVISTAS = 'entrevistas';
+const COLS_ENTREVISTAS = ['data', 'pessoa', 'titulo', 'canal', 'video_id', 'link', 'mostrar', 'capturado_em'];
 
 /** Rode uma vez à mão: cria as abas e o gatilho de 6 em 6 horas. */
 function configurar() {
@@ -63,6 +89,125 @@ function configurar() {
     .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('atualizar').timeBased().everyHours(6).create();
   atualizar();
+}
+
+/** Rode uma vez à mão: cria a aba "entrevistas" e o gatilho de 6 em 6 horas só para ela. */
+function configurarEntrevistas() {
+  aba_(ABA_ENTREVISTAS, COLS_ENTREVISTAS, true);
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'atualizarEntrevistas')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('atualizarEntrevistas').timeBased().everyHours(6).create();
+  atualizarEntrevistas();
+}
+
+/** Busca vídeos no YouTube (os mais relevantes, inclusive antigos, e os mais recentes).
+ *  Também completa linhas em que você só colou o link do vídeo na coluna "link". */
+function atualizarEntrevistas() {
+  const sh = aba_(ABA_ENTREVISTAS, COLS_ENTREVISTAS, true);
+  const dados = sh.getDataRange().getValues();
+  const vistos = new Set(dados.slice(1).map(r => String(r[4])).filter(String));
+  const erros = [];
+
+  // 1) linhas manuais: link colado, resto vazio
+  dados.forEach((r, i) => {
+    if (i === 0 || r[4] || !r[5]) return;
+    const m = String(r[5]).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
+    if (!m) return;
+    try {
+      const v = (YouTube.Videos.list('snippet', { id: m[1] }).items || [])[0];
+      if (!v) return;
+      const sn = v.snippet;
+      sh.getRange(i + 1, 1, 1, COLS_ENTREVISTAS.length).setValues([[
+        r[0] || new Date(sn.publishedAt), r[1] || '', r[2] || decodifica_(sn.title), r[3] || decodifica_(sn.channelTitle),
+        m[1], 'https://www.youtube.com/watch?v=' + m[1], true, new Date()
+      ]]);
+      sh.getRange(i + 1, 7).insertCheckboxes();
+      vistos.add(m[1]);
+    } catch (err) { erros.push('link da linha ' + (i + 1) + ': ' + err); }
+  });
+
+  // 2) buscas automáticas
+  let n = dados.length;
+  while (n > 1 && dados[n - 1][0] === '' && dados[n - 1][5] === '') n--;
+  let linha = n + 1, novos = 0;
+  ENTREVISTAS.forEach(cfg => {
+    const nome = cfg.pessoa.toLowerCase();
+    let achou = 0;
+    ['relevance', 'date'].forEach(ordem => {
+      let res;
+      try {
+        res = YouTube.Search.list('snippet', { q: cfg.busca, type: 'video', videoEmbeddable: 'true', maxResults: 50, order: ordem });
+      } catch (err) { erros.push(cfg.pessoa + ': ' + err); return; }
+      const candidatos = (res.items || []).filter(it => {
+        const id = it.id && it.id.videoId, sn = it.snippet || {};
+        const texto = (decodifica_(sn.title) + ' ' + decodifica_(sn.description) + ' ' + decodifica_(sn.channelTitle)).toLowerCase();
+        return id && !vistos.has(id) && texto.indexOf(nome) > -1; // precisa citar a pessoa
+      });
+      let aprovados;
+      try { aprovados = canaisOk_(candidatos); } catch (err) { erros.push('filtro de canais: ' + err); return; }
+      candidatos.filter(it => aprovados.has(it.id.videoId)).forEach(it => {
+        const id = it.id.videoId, sn = it.snippet || {};
+        if (vistos.has(id)) return;
+        vistos.add(id);
+        if (linha > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);
+        sh.getRange(linha, 1, 1, COLS_ENTREVISTAS.length).setValues([[
+          new Date(sn.publishedAt), cfg.pessoa, decodifica_(sn.title), decodifica_(sn.channelTitle), id,
+          'https://www.youtube.com/watch?v=' + id, ENTREVISTAS_AUTOMATICO, new Date()
+        ]]);
+        sh.getRange(linha, 7).insertCheckboxes();
+        linha++; novos++; achou++;
+      });
+    });
+    console.log(cfg.pessoa + ': ' + achou + ' vídeo(s) novo(s)');
+  });
+  CacheService.getScriptCache().remove('entrevistas');
+  console.log('Total de entrevistas novas: ' + novos);
+  if (erros.length) throw new Error('Problemas: ' + erros.join(' | '));
+}
+
+/** Devolve os ids dos vídeos cujo canal passa no filtro (lista de confiáveis ou canal grande + categoria). */
+function canaisOk_(itens) {
+  const ok = new Set();
+  if (!itens.length) return ok;
+  const lista = CANAIS_CONFIAVEIS.map(c => c.toLowerCase());
+  const resto = itens.filter(it => {
+    if (lista.indexOf(decodifica_(it.snippet.channelTitle).toLowerCase()) > -1) { ok.add(it.id.videoId); return false; }
+    return true;
+  });
+  if (!resto.length) return ok;
+  const cats = {};
+  (YouTube.Videos.list('snippet', { id: resto.map(it => it.id.videoId).join(','), maxResults: 50 }).items || [])
+    .forEach(v => { cats[v.id] = v.snippet.categoryId; });
+  const canais = [...new Set(resto.map(it => it.snippet.channelId))];
+  const inscritos = {};
+  (YouTube.Channels.list('statistics', { id: canais.join(','), maxResults: 50 }).items || [])
+    .forEach(c => { inscritos[c.id] = c.statistics.hiddenSubscriberCount ? 0 : Number(c.statistics.subscriberCount || 0); });
+  resto.forEach(it => {
+    const id = it.id.videoId;
+    if ((inscritos[it.snippet.channelId] || 0) >= MIN_INSCRITOS && CATEGORIAS_OK.indexOf(String(cats[id])) > -1) ok.add(id);
+  });
+  return ok;
+}
+
+function entrevistasJson_() {
+  const cache = CacheService.getScriptCache();
+  let json = cache.get('entrevistas');
+  if (!json) {
+    const lista = le_(ABA_ENTREVISTAS).filter(r => r.mostrar === true && r.video_id)
+      .map(r => ({ data: iso_(r.data), pessoa: String(r.pessoa), titulo: String(r.titulo),
+                   canal: String(r.canal), id: String(r.video_id) }))
+      .sort((a, b) => b.data.localeCompare(a.data))
+      .slice(0, MAX_ENTREVISTAS_NO_SITE);
+    json = JSON.stringify({ entrevistas: lista });
+    cache.put('entrevistas', json, 1800);
+  }
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+function decodifica_(s) {
+  return String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
 
 /** Busca os feeds e acrescenta as notícias novas na planilha. */
@@ -94,6 +239,7 @@ function atualizar() {
 /** Endereço público que o site lê. ?tipo=recados devolve o livro de visitas. */
 function doGet(e) {
   if (e && e.parameter && e.parameter.tipo === 'recados') return recadosJson_();
+  if (e && e.parameter && e.parameter.tipo === 'entrevistas') return entrevistasJson_();
   const cache = CacheService.getScriptCache();
   let json = cache.get('json');
   if (!json) {
@@ -128,7 +274,16 @@ function doPost(e) {
     const conta = Number(cache.get('recados_hora') || 0);
     if (conta >= MAX_RECADOS_POR_HORA) return resposta_(false);
     lock.waitLock(10000);
-    aba_(ABA_RECADOS, COLS_RECADOS).appendRow([new Date(), nome, recado, false]);
+    // Grava na primeira linha vazia da coluna A (as caixinhas vazias contam como
+    // conteúdo, então appendRow jogaria o recado lá para a linha 1002).
+    const sh = aba_(ABA_RECADOS, COLS_RECADOS);
+    const colA = sh.getRange(1, 1, sh.getMaxRows(), 1).getValues();
+    let n = colA.length;
+    while (n > 1 && colA[n - 1][0] === '') n--;
+    const linha = n + 1;
+    if (linha > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);
+    sh.getRange(linha, 1, 1, 4).setValues([[new Date(), nome, recado, false]]);
+    sh.getRange(linha, 4).insertCheckboxes();
     cache.put('recados_hora', String(conta + 1), 3600);
     ok = true;
   } catch (err) {
@@ -154,7 +309,7 @@ function recadosJson_() {
 }
 
 /** Quando você edita a planilha (aprova um recado, esconde uma notícia), o site atualiza na hora. */
-function onEdit() { CacheService.getScriptCache().removeAll(['json', 'recados']); }
+function onEdit() { CacheService.getScriptCache().removeAll(['json', 'recados', 'entrevistas']); }
 
 // ===== auxiliares =====
 function leFeed_(url) {
@@ -197,14 +352,14 @@ function texto_(el, nome) { const c = el.getChild(nome); return c ? c.getText() 
 function normaliza_(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9à-ú]+/g, ' ').trim(); }
 function iso_(d) { const x = d instanceof Date ? d : new Date(d); return isNaN(x) ? '' : x.toISOString(); }
 
-function aba_(nome, cols) {
+function aba_(nome, cols, semCaixasPrevias) {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(nome);
   if (!sh) {
     sh = ss.insertSheet(nome);
     sh.appendRow(cols);
     sh.setFrozenRows(1);
-    CAIXAS.forEach(nomeCol => {
+    if (!semCaixasPrevias) CAIXAS.forEach(nomeCol => {
       const c = cols.indexOf(nomeCol) + 1;
       if (c > 0) sh.getRange(2, c, 1000, 1).insertCheckboxes();
     });

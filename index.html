@@ -289,7 +289,7 @@ footer{border:4px ridge var(--prata);margin-top:4px;background:#0b0507;padding:1
       <span class="blinkie b3">visões &gt; aula de química</span>
     </div></div>
     <div class="caixa"><h3>&#9825; web ring</h3><div class="in small" style="text-align:center">
-      &laquo; anterior &middot; <b>fã-sites BR</b> &middot; próximo &raquo;<br>(quer entrar? assina o livro!)
+      &laquo; anterior &middot; <b>fã-sites BR</b> &middot; próximo &raquo;<br>(quer entrar? <a href="#livro" id="ir-livro">assina o livro!</a>)
     </div></div>
     <div class="caixa strass" style="height:60px" aria-hidden="true"></div>
   </aside>
@@ -496,6 +496,9 @@ const FIXAS=['Vh3hsk5rYzI','Zd7X-_oozS0','9HDWD60WGzk','r5QL0D7CT3w'];
  const daPlanilha=MURAL_URL?fetch(MURAL_URL+'?tipo=entrevistas').then(r=>r.json()).then(j=>(j&&Array.isArray(j.entrevistas))?j.entrevistas:[]).catch(()=>[]):Promise.resolve([]);
  Promise.all([Promise.all(fixas),daPlanilha]).then(([f,pl])=>{const ids=new Set(f.map(v=>v.id));lista=f.concat(pl.filter(v=>!ids.has(v.id)));desenhaF();desenhaV()});
 }
+
+/* atalho do web ring: vai ao livro de visitas e já põe o cursor no nome */
+document.getElementById('ir-livro').addEventListener('click',()=>{setTimeout(()=>{const n=document.getElementById('nome');n.scrollIntoView({block:'center'});n.focus({preventScroll:true})},60)});
 
 /* pix copia e cola */
 document.getElementById('pix-copiar').addEventListener('click',()=>{

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Body Brasil · fã-site não oficial</title>
-<meta name="claude:search" content="Fã-site brasileiro e não oficial da série The Body em versão MVP que mistura interface de streaming e de app atual com estética Y2K: fundo preto, vidro fosco, botões em gel rosa, strass prateado e letra gótica. Tem página da série com capa em tela cheia, fileira de personagens, curiosidades em blocos, mural de novidades, entrevistas em vídeo, galeria de artes em clima de museu, livro de visitas em formato de conversa e um mini player flutuante.">
+<meta name="claude:search" content="Fã-site brasileiro e não oficial da série The Body em versão MVP que mistura interface de streaming e de app atual com estética Y2K: fundo preto, vidro fosco, botões em gel rosa, strass prateado e letra gótica. Tem página da série com capa em tela cheia, fileira de personagens, curiosidades em blocos, mural de novidades, entrevistas em vídeo, galeria de artes em clima de museu, livro de visitas com cara de sala de bate-papo do mIRC e um mini player flutuante.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=Inter:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet">
@@ -235,13 +235,23 @@ dialog.zoom .fecha{float:right;margin:0 0 10px}
 /* ===== livro de visitas: conversa ===== */
 .livro-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:860px){.livro-g{grid-template-columns:minmax(0,1fr)}}
-.conversa{padding:22px;display:flex;flex-direction:column;gap:12px;min-height:320px}
-.conversa .topo-c{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linha);margin-bottom:4px}
-.conversa .av{width:44px;height:44px;border-radius:50%;flex:none}
-.bolha{max-width:85%;padding:10px 14px;border-radius:20px 20px 20px 6px;background:rgba(255,255,255,.08);font-size:15px;align-self:flex-start}
-.bolha:nth-child(odd){align-self:flex-end;border-radius:20px 20px 6px 20px;color:#2a0816;background:linear-gradient(180deg,#ffd6e8,#f69bc3)}
-.bolha b{display:block;font-size:12px;opacity:.75}
-.bolha small{display:block;font-size:11px;opacity:.65;margin-top:2px}
+.irc{border:2px solid;border-color:#e9d3de #5b2340 #5b2340 #e9d3de;background:#1a0a12;box-shadow:0 14px 40px rgba(0,0,0,.6);font:13px/1.45 'Courier New',Courier,monospace;color:#f6e9ef}
+.irc .tit{display:flex;align-items:center;gap:8px;padding:4px 6px;background:linear-gradient(90deg,#914365,#9c4c71 55%,#3a1426);color:#fff;font:bold 12px Tahoma,Verdana,sans-serif}
+.irc .tit .av{width:16px;height:16px;flex:none}
+.irc .tit span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irc .tit i{width:16px;height:14px;display:grid;place-items:center;font:bold 10px/1 Tahoma,sans-serif;font-style:normal;color:#030303;background:#e9d3de;border:1px solid;border-color:#fff #5b2340 #5b2340 #fff}
+.irc .menu{display:flex;gap:14px;padding:2px 8px;background:#2a0f1d;font:12px Tahoma,Verdana,sans-serif;color:#e9d3de;border-bottom:1px solid #5b2340}
+.irc .topico{padding:3px 8px;background:#030303;color:var(--bala);border-bottom:1px solid #5b2340;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irc .corpo{display:grid;grid-template-columns:minmax(0,1fr) 150px;min-height:340px}
+.irc .linhas{padding:6px 8px;background:#030303;max-height:460px;overflow-y:auto;border-right:3px ridge #5b2340}
+.irc .lin{margin:0;padding:1px 0;overflow-wrap:anywhere}
+.irc .lin .h{color:#8e7a85}
+.irc .lin .n{font-weight:bold}
+.irc .sis{color:#7CFC00}
+.irc .nicks{list-style:none;margin:0;padding:6px 8px;background:#0d0609;max-height:460px;overflow-y:auto}
+.irc .nicks li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irc .rodape{padding:3px 8px;background:#2a0f1d;border-top:1px solid #5b2340;font:11px Tahoma,Verdana,sans-serif;color:#c9a8b8}
+@media(max-width:600px){.irc .corpo{grid-template-columns:minmax(0,1fr)}.irc .nicks{display:none}.irc .linhas{border:0}}
 .compor{padding:22px}
 .compor label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 .compor input,.compor textarea{width:100%;font:16px var(--sans);color:var(--texto);background:rgba(0,0,0,.45);border:1px solid var(--linha);border-radius:14px;padding:12px 14px}
@@ -430,9 +440,15 @@ if(GC){const s=document.createElement('script');s.async=true;s.src='https://gc.z
     <div class="cab"><div><span class="rotulo">parte VI</span><h2 class="brilho rosa">Livro de visitas</h2><p>Deixa um recado pra gente. Ele aparece aqui depois de aprovado.</p></div>
       <div style="text-align:right"><div class="cont" id="cont" aria-live="polite"></div><div class="small" id="cont-txt">visitas suas neste navegador</div></div></div>
     <div class="livro-g">
-      <div class="cartao conversa" id="conversa">
-        <div class="topo-c"><span class="av strass-rosa" aria-hidden="true"></span><div><b>Recados das fãs</b><div class="small">só os aprovados aparecem</div></div></div>
-        <div id="recados" style="display:flex;flex-direction:column;gap:12px"></div>
+      <div class="irc" id="conversa">
+        <div class="tit"><span class="av strass-rosa" aria-hidden="true"></span><span>TBB Chat &middot; #thebodybrasil [<b id="irc-qtd">0</b> recados]</span><i aria-hidden="true">_</i><i aria-hidden="true">&#9633;</i><i aria-hidden="true">&#215;</i></div>
+        <div class="menu" aria-hidden="true"><span>Arquivo</span><span>Ver</span><span>Favoritos</span><span>Canais</span><span>Ajuda</span></div>
+        <div class="topico">[#thebodybrasil] Recados das fãs &middot; só os aprovados aparecem &middot; sejam bem-vindas &lt;3</div>
+        <div class="corpo">
+          <div class="linhas" id="recados" role="log" aria-label="Recados das fãs"></div>
+          <ul class="nicks" id="nicks" aria-label="Quem já assinou"></ul>
+        </div>
+        <div class="rodape">conectado a irc.thebodybrasil &middot; Lag: 0,04s</div>
       </div>
       <div>
         <form class="cartao compor" id="form">
@@ -560,10 +576,16 @@ document.getElementById('cont').innerHTML=String(n).padStart(6,'0').split('').ma
 const KEY='tbb_recados';
 const ler=()=>{try{return JSON.parse(ls&&ls.getItem(KEY)||'[]')}catch(e){return[]}};
 const exemplo=[{n:'Lions4ever',m:'amei o site!!! parece meu fotolog de 2005 kkkk',d:'exemplo'}];
-const pinta=r=>{document.getElementById('recados').innerHTML=r.map(x=>`<div class="bolha"><b>${esc(x.n)}</b>${esc(x.m)}${x.d?`<small>${esc(x.d)}</small>`:''}</div>`).join('')};
+const CORES=['#f69bc3','#d1d8e0','#ff7eb6','#c9a3ff','#ffd400','#7fd6ff','#ffb38a','#e9d3de'];
+const cor=n=>CORES[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%CORES.length];
+const pinta=r=>{const box=document.getElementById('recados');
+ box.innerHTML=`<p class="lin sis">* Agora falando em #thebodybrasil</p>`+r.map(x=>`<p class="lin">${x.d?`<span class="h">[${esc(x.d)}]</span> `:''}<span class="n" style="color:${cor(String(x.n))}">&lt;${esc(x.n)}&gt;</span> ${esc(x.m)}</p>`).join('');
+ const ns=[...new Set(r.map(x=>String(x.n)))];
+ document.getElementById('nicks').innerHTML=['@TheBodyBrasil',...ns.filter(n=>n!=='The Body Brasil')].map(n=>`<li style="color:${n[0]==='@'?'#7CFC00':cor(n)}">${esc(n)}</li>`).join('');
+ document.getElementById('irc-qtd').textContent=r.length;box.scrollTop=box.scrollHeight};
 const mostra=()=>{
- if(!MURAL_URL){const r=ler();pinta((r.length?r:exemplo).slice().reverse());return}
- fetch(MURAL_URL+'?tipo=recados').then(r=>r.json()).then(j=>{const l=(j&&j.recados)||[];pinta(l.length?l.map(x=>({n:x.nome,m:x.recado,d:fmt(x.data)})):[{n:'The Body Brasil',m:'Seja a primeira pessoa a assinar o livro!',d:''}])}).catch(()=>pinta(exemplo))};
+ if(!MURAL_URL){const r=ler();pinta(r.length?r:exemplo);return}
+ fetch(MURAL_URL+'?tipo=recados').then(r=>r.json()).then(j=>{const l=(j&&j.recados)||[];pinta(l.length?l.map(x=>({n:x.nome,m:x.recado,d:fmt(x.data)})).reverse():[{n:'The Body Brasil',m:'Seja a primeira pessoa a assinar o livro!',d:''}])}).catch(()=>pinta(exemplo))};
 mostra();
 const st=document.getElementById('form-status');
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();

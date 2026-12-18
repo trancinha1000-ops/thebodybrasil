@@ -63,6 +63,9 @@ nav li a::before{content:"\271E  ";color:var(--bala)}
 nav li a[aria-current=page]{background:var(--bala);color:#030303}
 nav li a[aria-current=page]::before{color:#030303}
 main>.divisor{display:none}
+.player{aspect-ratio:16/9;background:#030303 repeating-linear-gradient(0deg,rgba(246,155,195,.08) 0 2px,transparent 2px 4px);border:2px inset var(--rosa);display:grid;place-items:center}
+.player iframe,.player #yt{width:100%;height:100%;border:0;display:block}
+.btn.tocar{font-size:12px;padding:6px 10px;min-height:36px}
 /* ===== galeria de artes: o lado sombrio ===== */
 nav li a.btn-museu{margin-top:8px;color:#e8c77a;border:2px solid #8a6a2a;text-align:center;letter-spacing:.5px;
  background:repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px),linear-gradient(180deg,#5a1f12,#3a120a 55%,#240a05);
@@ -254,6 +257,10 @@ footer{border:4px ridge var(--prata);margin-top:4px;background:#0b0507;padding:1
         <li><a href="#galeria" class="btn-museu">&#10013; galeria de artes</a></li>
         <li><a href="#livro">livro de visitas</a></li>
       </ul></nav>
+    </div></div>
+    <div class="caixa"><h3>&#9835; tocando agora</h3><div class="in">
+      <div class="player" id="player"><button class="btn tocar" type="button" id="tocar">&#9654; dar o play</button></div>
+      <p class="small" style="margin:6px 0 0">playlist do The Body Brasil &middot; via YouTube</p>
     </div></div>
     <div class="caixa"><h3>&#9825; status</h3><div class="in small">
       <p style="margin:0">&#9679; <span style="color:#7CFC00">online</span><br>humor: obcecada<br>ouvindo: trilha de 2004<br>atualizado: <span id="hoje">14/12/2026</span></p>
@@ -599,6 +606,25 @@ const FIXAS=['Vh3hsk5rYzI','Zd7X-_oozS0','9HDWD60WGzk','r5QL0D7CT3w'];
 
 /* atalho do web ring: vai ao livro de visitas e já põe o cursor no nome */
 document.getElementById('ir-livro').addEventListener('click',()=>{setTimeout(()=>{const n=document.getElementById('nome');n.scrollIntoView({block:'center'});n.focus({preventScroll:true})},60)});
+
+/* player da playlist (MySpace style) */
+const PLAYLIST_VIDEO='x1a2tU8qVlY';   // primeiro vídeo
+const PLAYLIST_ID='PLG3W39Lm0PzQ';     // código da playlist (o que vem depois de list= no link)
+/* tenta a playlist; se o YouTube não encontrar, toca só o vídeo em repetição */
+document.getElementById('tocar').addEventListener('click',()=>{
+ const box=document.getElementById('player');box.innerHTML='<div id="yt"></div>';
+ const soVideo=p=>{try{p.loadVideoById(PLAYLIST_VIDEO);}catch(e){}};
+ const cria=()=>{let caiu=false;
+  const p=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:PLAYLIST_VIDEO,
+   playerVars:{autoplay:1,list:PLAYLIST_ID,listType:'playlist',playsinline:1},
+   events:{onReady:()=>{p.playVideo();setTimeout(()=>{const l=p.getPlaylist&&p.getPlaylist();if(!l||!l.length){caiu=true;soVideo(p)}},3000)},
+    onError:()=>{if(!caiu){caiu=true;soVideo(p)}},
+    onStateChange:e=>{if(caiu&&e.data===0)p.playVideo()}}})};
+ if(window.YT&&YT.Player)return cria();
+ window.onYouTubeIframeAPIReady=cria;
+ const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';
+ sc.onerror=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+PLAYLIST_VIDEO+'?autoplay=1&list='+PLAYLIST_ID;f.allow='autoplay; encrypted-media';f.title='Playlist';box.replaceChildren(f)};
+ document.head.appendChild(sc)});
 
 /* pix copia e cola */
 document.getElementById('pix-copiar').addEventListener('click',()=>{

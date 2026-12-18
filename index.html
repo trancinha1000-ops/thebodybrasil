@@ -437,13 +437,13 @@ if(GC){const s=document.createElement('script');s.async=true;s.src='https://gc.z
   </section>
 
   <section id="livro">
-    <div class="cab"><div><span class="rotulo">parte VI</span><h2 class="brilho rosa">Livro de visitas</h2><p>Deixa um recado pra gente. Ele aparece aqui depois de aprovado.</p></div>
+    <div class="cab"><div><span class="rotulo">parte VI</span><h2 class="brilho rosa">Livro de visitas</h2><p>Deixa um recado pra gente. Ele aparece aqui na hora.</p></div>
       <div style="text-align:right"><div class="cont" id="cont" aria-live="polite"></div><div class="small" id="cont-txt">visitas suas neste navegador</div></div></div>
     <div class="livro-g">
       <div class="irc" id="conversa">
         <div class="tit"><span class="av strass-rosa" aria-hidden="true"></span><span>TBB Chat &middot; #thebodybrasil [<b id="irc-qtd">0</b> recados]</span><i aria-hidden="true">_</i><i aria-hidden="true">&#9633;</i><i aria-hidden="true">&#215;</i></div>
         <div class="menu" aria-hidden="true"><span>Arquivo</span><span>Ver</span><span>Favoritos</span><span>Canais</span><span>Ajuda</span></div>
-        <div class="topico">[#thebodybrasil] Recados das fãs &middot; só os aprovados aparecem &middot; sejam bem-vindas &lt;3</div>
+        <div class="topico">[#thebodybrasil] Recados das fãs &middot; sem palavrão, sem link &middot; sejam bem-vindas &lt;3</div>
         <div class="corpo">
           <div class="linhas" id="recados" role="log" aria-label="Recados das fãs"></div>
           <ul class="nicks" id="nicks" aria-label="Quem já assinou"></ul>
@@ -572,7 +572,7 @@ if(GC)fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(r=>r.json(
 let n=1;try{if(ls){n=(+ls.getItem('tbb_visitas')||0)+1;ls.setItem('tbb_visitas',n)}}catch(e){}
 document.getElementById('cont').innerHTML=String(n).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('');
 
-/* livro de visitas: envia para a planilha (Apps Script) e mostra só os aprovados */
+/* livro de visitas: envia para a planilha (Apps Script); recados entram aprovados, menos os suspeitos */
 const KEY='tbb_recados';
 const ler=()=>{try{return JSON.parse(ls&&ls.getItem(KEY)||'[]')}catch(e){return[]}};
 const exemplo=[{n:'Lions4ever',m:'amei o site!!! parece meu fotolog de 2005 kkkk',d:'exemplo'}];
@@ -595,7 +595,7 @@ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault()
   try{ls&&ls.setItem(KEY,JSON.stringify(r.slice(-30)))}catch(x){}msg.value='';mostra();st.textContent='Prévia: recado salvo só neste navegador.';return}
  bt.disabled=true;st.textContent='enviando...';
  fetch(MURAL_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dado)})
-  .then(()=>{msg.value='';st.textContent='Recado enviado! Ele aparece aqui depois de aprovado. \u2661'})
+  .then(()=>{msg.value='';st.textContent='Recado enviado! \u2661';setTimeout(mostra,2500)})
   .catch(()=>{st.textContent='Não deu para enviar agora. Tenta de novo daqui a pouco?'})
   .finally(()=>{bt.disabled=false})});
 

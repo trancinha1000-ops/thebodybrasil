@@ -63,6 +63,52 @@ nav li a::before{content:"\271E  ";color:var(--bala)}
 nav li a[aria-current=page]{background:var(--bala);color:#030303}
 nav li a[aria-current=page]::before{color:#030303}
 main>.divisor{display:none}
+/* ===== galeria de artes: o lado sombrio ===== */
+nav li a.btn-museu{margin-top:8px;color:#e8c77a;border:2px solid #8a6a2a;text-align:center;letter-spacing:.5px;
+ background:repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px),linear-gradient(180deg,#5a1f12,#3a120a 55%,#240a05);
+ box-shadow:inset 0 1px 0 rgba(255,220,150,.35),0 0 10px rgba(200,140,40,.25);font-family:'UnifrakturMaguntia',serif;font-size:17px;font-weight:normal}
+nav li a.btn-museu::before{content:"";}
+nav li a.btn-museu:hover,nav li a.btn-museu[aria-current=page]{background:linear-gradient(180deg,#7a2c18,#4a170c);color:#fff3cf}
+body.museu{background:#0c0503 repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 3px,transparent 3px 11px)}
+body.museu .caixa{border-color:#6b4a1c}body.museu .caixa>h3{background:linear-gradient(90deg,#4a170c,#6b2a14 60%,#0c0503)}
+#galeria{padding:0;border:6px solid #3a1a0c;outline:2px solid #8a6a2a;color:#e9dcc3;
+ background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 30%,rgba(0,0,0,.6)),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,transparent 1px 7px,rgba(255,200,150,.04) 7px 8px,transparent 8px 19px),
+ linear-gradient(90deg,#3b140b,#55200f 30%,#43170c 60%,#5c2412)}
+.museu-in{padding:18px clamp(12px,3vw,28px) 26px}
+.museu-cab{text-align:center;border-bottom:3px double #8a6a2a;padding-bottom:12px;margin-bottom:18px}
+.museu-cab h2{font:normal clamp(34px,7vw,54px)/1.05 'UnifrakturMaguntia',serif;margin:6px 0;color:#e8c77a;text-shadow:0 2px 0 #1a0703,0 0 18px rgba(232,199,122,.35)}
+.museu-cab p{max-width:620px;margin:6px auto;font:italic 15px/1.6 Georgia,'Times New Roman',serif}
+.olho{font-size:28px;color:#e8c77a;letter-spacing:10px;filter:drop-shadow(0 0 6px rgba(232,199,122,.6))}
+.vigia{display:inline-block;margin-top:8px;font:bold 11px Verdana,sans-serif;letter-spacing:1px;color:#1a0703;background:#e8c77a;padding:3px 10px;border:1px solid #1a0703}
+/* moldura dourada antiga */
+.quadro{margin:0;display:flex;flex-direction:column;align-items:center}
+.moldura{position:relative;padding:clamp(12px,2.2vw,22px);background:
+ linear-gradient(135deg,#f6dc8a,#a8792a 18%,#fbe7a5 32%,#8a5d1c 50%,#e9c66e 68%,#6b4513 85%,#f1d27e);
+ box-shadow:0 0 0 2px #3a2208,0 0 0 5px #c99a3e,0 0 0 7px #4a2c0a,0 14px 30px rgba(0,0,0,.75),inset 0 0 0 2px rgba(255,240,190,.6),inset 0 0 12px rgba(60,30,0,.8);cursor:zoom-in;border:0;display:block}
+.moldura::before{content:"";position:absolute;inset:clamp(5px,1vw,9px);border:2px dotted rgba(255,236,170,.75);pointer-events:none}
+.moldura img{display:block;max-height:440px;width:auto;max-width:100%;filter:sepia(.18) contrast(1.06) saturate(.92);box-shadow:inset 0 0 0 1px #000,0 0 0 2px #2a1404}
+.moldura .verniz{position:absolute;inset:clamp(12px,2.2vw,22px);pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+ background:radial-gradient(ellipse at center,transparent 55%,rgba(40,20,0,.65) 100%),
+ repeating-linear-gradient(37deg,transparent 0 13px,rgba(60,35,10,.18) 13px 14px),repeating-linear-gradient(-53deg,transparent 0 17px,rgba(60,35,10,.15) 17px 18px)}
+.placa{margin-top:16px;max-width:300px;text-align:center;padding:8px 12px;color:#2a1404;font:12px/1.45 Georgia,serif;
+ background:linear-gradient(180deg,#f3d98f,#c89b45 55%,#a37a2e);border:1px solid #5a3a10;box-shadow:inset 0 1px 0 rgba(255,250,220,.8),0 3px 6px rgba(0,0,0,.6);border-radius:2px}
+.placa b{display:block;font:bold 14px Georgia,serif;letter-spacing:.3px}
+.placa i{display:block;margin-top:4px;font-size:11.5px}
+.destaque-museu{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:26px;padding:16px;background:rgba(0,0,0,.28);border:1px solid #6b4a1c}
+.destaque-museu .moldura img{max-height:340px}
+.destaque-museu h3{font:normal 34px/1.1 'UnifrakturMaguntia',serif;color:#e8c77a;margin:0 0 8px}
+.destaque-museu p{font:15px/1.65 Georgia,serif;margin:0 0 10px}
+@media(max-width:700px){.destaque-museu{grid-template-columns:minmax(0,1fr)}}
+.salao{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 22px;align-items:start}
+.salao .moldura img{max-height:300px}
+.museu-nota{font:12px/1.5 Georgia,serif;color:#cdb894;border-top:3px double #8a6a2a;margin-top:26px;padding-top:10px}
+.museu-nota a{color:#e8c77a}
+dialog.zoom{max-width:min(96vw,1100px);max-height:94vh;padding:14px;border:0;background:#120604;color:#e9dcc3}
+dialog.zoom::backdrop{background:rgba(5,2,1,.9)}
+dialog.zoom img{max-width:100%;max-height:78vh;display:block;margin:0 auto;border:8px solid #b9893a}
+dialog.zoom p{text-align:center;font:14px Georgia,serif;margin:8px 0 0}
+dialog.zoom button{float:right;margin:-4px -4px 6px 0}
 .mais{display:block;margin:12px auto 0}
 .mais[hidden]{display:none}
 @media(max-width:820px){nav ul{display:flex;flex-wrap:wrap;gap:4px}nav li a{border:1px solid var(--rosa);padding:8px 10px}}
@@ -205,6 +251,7 @@ footer{border:4px ridge var(--prata);margin-top:4px;background:#0b0507;padding:1
         <li><a href="#curiosidades">curiosidades</a></li>
         <li><a href="#mural">mural</a></li>
         <li><a href="#entrevistas">entrevistas</a></li>
+        <li><a href="#galeria" class="btn-museu">&#10013; galeria de artes</a></li>
         <li><a href="#livro">livro de visitas</a></li>
       </ul></nav>
     </div></div>
@@ -244,6 +291,21 @@ footer{border:4px ridge var(--prata);margin-top:4px;background:#0b0507;padding:1
       <div class="perfis" id="perfis"></div>
       <div class="adultos caixa"><h3>&#9825; os adultos (e o irmão)</h3><div class="in" id="adultos"></div></div>
       <p class="fonte">Elenco conferido no <a href="https://www.netflix.com/tudum/articles/the-body-plot-release-date-news" rel="noopener">Netflix Tudum</a>. Retratos: pôsteres de personagem, Divulgação/Netflix.</p>
+    </section>
+
+    <section id="galeria">
+      <div class="museu-in">
+        <div class="museu-cab">
+          <div class="olho" aria-hidden="true">&#10013; &#9673; &#10013;</div>
+          <h2>Galeria de artes</h2>
+          <p>O lado sombrio de The Body. Os corredores da St. Mark's são forrados de mogno, santos e mártires, e cada quadro lembra às meninas que alguém está sempre olhando. Estas são as pinturas que inspiraram a série ou aparecem nos seus cenários.</p>
+          <span class="vigia">SILÊNCIO &middot; DEUS VÊ TUDO</span>
+        </div>
+        <div class="destaque-museu" id="museu-destaque"></div>
+        <div class="salao" id="museu-salao"></div>
+        <p class="museu-nota">Todas as obras são de domínio público. As reproduções vêm de acervos de museus e do Wikimedia Commons. Os textos sobre a série são do The Body Brasil, a partir de entrevistas e matérias sobre a direção de arte. Nenhuma ilustração original da série é reproduzida aqui.</p>
+      </div>
+      <dialog class="zoom" id="zoom"><button class="btn" type="button" id="zoom-fechar">fechar &#10005;</button><img id="zoom-img" alt=""><p id="zoom-txt"></p></dialog>
     </section>
 
     <section id="pagina-personagem" hidden></section>
@@ -428,6 +490,43 @@ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault()
   .catch(()=>{st.textContent='Não deu para enviar agora. Tenta de novo daqui a pouco?'})
   .finally(()=>{bt.disabled=false})});
 
+/* galeria de artes */
+const OBRAS=[
+ {img:'galeria-cordeiro.jpg',t:'Agnus Dei (Cordeiro de Deus)',a:'Francisco de Zurbarán',d:'c. 1635–1640',m:'Museo del Prado, Madri',
+  s:'O cordeiro amarrado, pronto para o sacrifício: inocência e entrega no mesmo corpo. É uma das imagens mais fortes da série e inspira um dos desenhos perturbadores do caderno de Leo.'},
+ {img:'galeria-filha-de-jefte.jpg',t:'A filha de Jefté',a:'Édouard Debat-Ponsan',d:'1876',m:'imagem: Wikimedia Commons',
+  s:'Segundo Quinn Shephard, a principal referência visual do projeto: mulheres bíblicas deitadas juntas, em luto. A composição foi cruzada com fotos de times de dança adolescentes.'},
+ {img:'galeria-pesadelo.jpg',t:'O pesadelo',a:'Henry Fuseli',d:'1781',m:'Detroit Institute of Arts',
+  s:'Desejo, medo e culpa num só quarto escuro. O quadro reaparece nos esboços de Leo e ecoa a repressão que atravessa as personagens.'},
+ {img:'galeria-santa-agueda.jpg',t:'Santa Águeda',a:'autor não identificado',d:'século XVII',m:'imagem: Diocese de Juína',
+  s:'A mártir que segura, numa bandeja, os seios arrancados. Imagens de Santa Águeda aparecem na série e inspiram o desenho mais sombrio do caderno de Leo.'},
+ {img:'galeria-queda-do-homem.jpg',t:'A queda do homem (Adão e Eva)',a:'Ticiano',d:'c. 1550',m:'Museo del Prado, Madri',
+  s:'Pendurada nos corredores da St. Mark\'s: a tentação e o pecado original vigiando as alunas a caminho da aula.'},
+ {img:'galeria-sao-miguel.jpg',t:'São Miguel Arcanjo',a:'Guido Reni',d:'1635',m:'Santa Maria della Concezione dei Cappuccini, Roma',
+  s:'O anjo que pisa o demônio. Vigilância e castigo em forma de santo, a mesma ideia de bem contra mal que divide a cidade da série.'},
+ {img:'galeria-santa-teresa.jpg',t:'Santa Teresa em glória',a:'Pietro Novelli',d:'século XVII',m:'imagem: Wikipédia',
+  s:'A devoção mística de Santa Teresa de Ávila, que a série usa para ligar o êxtase religioso ao despertar dos sentidos.'},
+ {img:'galeria-dama-arminho.jpg',t:'Dama com arminho',a:'Leonardo da Vinci',d:'1489–1491',m:'Museu Czartoryski, Cracóvia',
+  s:'Entre as referências ligadas ao universo de Grace: pureza, contenção e um olhar que desvia.'},
+ {img:'galeria-dama-leque.jpg',t:'Dama com leque',a:'Gustav Klimt',d:'1917–1918',m:'coleção particular',
+  s:'Na decoração da casa de Anya, o ornamento dourado de Klimt contrasta com o ambiente opressor.'},
+ {img:'galeria-bailarinas.jpg',t:'Bailarina em verde',a:'Edgar Degas',d:'c. 1877–1879',m:'Museo Thyssen-Bornemisza, Madri',
+  s:'As bailarinas de Degas conversam com a rotina exaustiva e a pressão estética do time de dança Lions.'}
+];
+{
+ const quadro=(o,i)=>`<figure class="quadro"><button class="moldura" type="button" data-i="${i}" aria-label="Ampliar ${o.t}"><img src="${o.img}" alt="${o.t}, de ${o.a}" loading="lazy"><span class="verniz"></span></button>
+  <figcaption class="placa"><b>${o.t}</b>${o.a}, ${o.d}${o.m?`<i>${o.m}</i>`:''}</figcaption></figure>`;
+ const [d0,...resto]=OBRAS;
+ document.getElementById('museu-destaque').innerHTML=quadro(d0,0)+`<div><h3>A inocência</h3><p>${d0.s}</p><p style="font-size:13px;opacity:.85">Na entrada do museu, o cordeiro: o símbolo do inocente oferecido em sacrifício. É a chave para ler as meninas da St. Mark's.</p></div>`;
+ document.getElementById('museu-salao').innerHTML=resto.map((o,i)=>quadro(o,i+1).replace('</figcaption>',`<i style="font-style:normal;margin-top:6px;border-top:1px solid #7a5418;padding-top:6px">${o.s}</i></figcaption>`)).join('');
+ const dlg=document.getElementById('zoom');
+ document.getElementById('galeria').addEventListener('click',e=>{const b=e.target.closest('.moldura');if(!b)return;const o=OBRAS[+b.dataset.i];
+  document.getElementById('zoom-img').src=o.img;document.getElementById('zoom-img').alt=o.t;document.getElementById('zoom-txt').textContent=[o.t,o.a+', '+o.d,o.m].filter(Boolean).join(' · ');
+  try{dlg.showModal()}catch(x){dlg.setAttribute('open','')}});
+ document.getElementById('zoom-fechar').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+
 /* páginas das personagens (#personagem-anya etc.) */
 const pg=document.getElementById('pagina-personagem');
 const comuns=[...document.querySelectorAll('main>section:not(#pagina-personagem)')];
@@ -450,7 +549,7 @@ function pagina(g){
  <p class="botoes"><a class="btn" href="https://www.imdb.com/find/?q=${encodeURIComponent(g.a)}" rel="noopener">filmografia no IMDb</a>${g.ig?`<a class="btn ig" href="https://www.instagram.com/${g.ig}/" rel="noopener">Instagram @${g.ig}</a>`:''}</p>
  <p class="fonte">Fontes: <a href="https://www.marieclaire.com/culture/tv-shows/the-body-cast/" rel="noopener">Marie Claire</a>, <a href="https://www.tvinsider.com/swooon/gallery/the-body-cast-guide-actors-characters-details-netflix/" rel="noopener">TV Insider</a>. Texto resumido pelo site.</p></div>`;
 }
-const PAGINAS=['sobre','elenco','curiosidades','mural','entrevistas'];
+const PAGINAS=['sobre','elenco','curiosidades','mural','entrevistas','galeria'];
 let paginaAtual='sobre';
 function rota(e){
  const h=location.hash.slice(1),rolar=!!e;
@@ -463,6 +562,7 @@ function rota(e){
   if(h==='livro'||h==='topo'){if(rolar)document.getElementById(h).scrollIntoView();marcaMenu();return}
  }
  marcaMenu();
+ document.body.classList.toggle('museu',paginaAtual==='galeria'&&pg.hidden);
  if(rolar)document.querySelector('main').scrollIntoView();
 }
 function marcaMenu(){document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+paginaAtual)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}

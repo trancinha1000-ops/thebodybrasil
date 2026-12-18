@@ -361,7 +361,7 @@ const MURAL_URL='https://script.google.com/macros/s/AKfycbzMgfwzC1-7EtwpbDFq3rKB
 const linkOk=u=>/^https?:\/\//i.test(u||'');
 const fmt=d=>{const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('pt-BR')};
 const desenha=lista=>{document.getElementById('posts').innerHTML=lista.map(p=>`<article class="post">
- <div class="cab"><span><b>${p.tipo==='auto'?'robô de notícias':'thebodybrasil'}</b> postou</span><span>${fmt(p.data)}</span></div>
+ <div class="cab"><span><b>${p.tipo==='auto'?'notícias quentinhas':'thebodybrasil'}</b> postou</span><span>${fmt(p.data)}</span></div>
  <div class="txt"><h4>${esc(p.titulo)}${p.sensivel?'<span class="tag-sens">tema sensível</span>':''}</h4>${p.texto?`<p style="margin:0">${esc(p.texto)}</p>`:''}</div>
  <div class="com">${linkOk(p.link)?`fonte: <a href="${esc(p.link)}" rel="noopener">${esc(p.fonte||'ler matéria')}</a> &middot; `:''}&#9825; comentários em breve</div></article>`).join('')};
 const fixos=posts.map(([d,t,x,u,f,s])=>{const [dd,mm,aa]=d.split('/');return{data:`${aa}-${mm}-${dd}T12:00:00`,titulo:t,texto:x,link:u,fonte:f,sensivel:!!s,tipo:'manual'}});

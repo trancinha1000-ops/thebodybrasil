@@ -288,6 +288,15 @@ footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;ma
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+/* ===== estatísticas de acesso (GoatCounter: grátis, sem cookies, sem banner) =====
+   GC = o código da sua conta no GoatCounter (o que vem antes de .goatcounter.com).
+   Deixe GC='' para desligar. */
+const GC='thebodybrasil';
+window.goatcounter={no_onload:true};
+window.tbbConta=()=>{try{if(window.goatcounter.count)window.goatcounter.count({path:location.pathname+location.search+location.hash})}catch(e){}};
+if(GC){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';s.onload=window.tbbConta;document.head.appendChild(s)}
+</script>
 </head>
 <body>
 
@@ -419,7 +428,7 @@ footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;ma
 
   <section id="livro">
     <div class="cab"><div><span class="rotulo">parte VI</span><h2 class="brilho rosa">Livro de visitas</h2><p>Deixa um recado pra gente. Ele aparece aqui depois de aprovado.</p></div>
-      <div style="text-align:right"><div class="cont" id="cont" aria-live="polite"></div><div class="small">visitas suas neste navegador</div></div></div>
+      <div style="text-align:right"><div class="cont" id="cont" aria-live="polite"></div><div class="small" id="cont-txt">visitas suas neste navegador</div></div></div>
     <div class="livro-g">
       <div class="cartao conversa" id="conversa">
         <div class="topo-c"><span class="av strass-rosa" aria-hidden="true"></span><div><b>Recados das fãs</b><div class="small">só os aprovados aparecem</div></div></div>
@@ -540,6 +549,9 @@ const fixos=posts.map(([d,t,x,u,f,s])=>{const [dd,mm,aa]=d.split('/');return{dat
 let todos=fixos;
 desenha(fixos);
 
+/* contador: mostra o total real de visitas do GoatCounter; sem ele, conta só neste navegador */
+const pintaCont=v=>{document.getElementById('cont').innerHTML=String(v).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('')};
+if(GC)fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(r=>r.json()).then(j=>{const v=String(j&&j.count||'').replace(/\D/g,'');if(v){pintaCont(v);document.getElementById('cont-txt').textContent='visitas ao site'}}).catch(()=>{});
 /* contador */
 let n=1;try{if(ls){n=(+ls.getItem('tbb_visitas')||0)+1;ls.setItem('tbb_visitas',n)}}catch(e){}
 document.getElementById('cont').innerHTML=String(n).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('');
@@ -643,7 +655,7 @@ function rota(e){
  if(e)scrollTo({top:0});
  if(paginaAtual==='livro'&&e&&e.irNome){const n=document.getElementById('nome');n.focus({preventScroll:true})}
 }
-addEventListener('hashchange',rota);rota();
+addEventListener('hashchange',rota);addEventListener('hashchange',window.tbbConta);rota();
 if(MURAL_URL){fetch(MURAL_URL).then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.posts)&&j.posts.length){todos=j.posts;desenha(j.posts);if(!pg.hidden)rota();document.getElementById('mural-at').textContent='Atualizado automaticamente em '+fmt(j.atualizado)+'. Sempre com link para a fonte original.'}}).catch(()=>{})}
 
 /* entrevistas (YouTube, via Apps Script) */

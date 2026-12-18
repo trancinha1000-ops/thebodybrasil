@@ -278,7 +278,7 @@ footer{border:4px ridge var(--prata);margin-top:4px;background:#0b0507;padding:1
     <input id="nome" maxlength="40" required autocomplete="nickname">
     <label for="msg">Recado</label>
     <textarea id="msg" maxlength="400" required></textarea>
-    <input id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <input id="tbb_hp" name="tbb_hp" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <p class="small">Seu recado aparece aqui depois de aprovado. Guardamos só o nome e o recado. Não escreva e-mail, telefone ou dados pessoais.</p>
     <button class="btn" type="submit" id="enviar">&#9825; assinar</button>
     <p class="small" id="form-status" aria-live="polite"></p>
@@ -385,7 +385,7 @@ mostra();
 const st=document.getElementById('form-status');
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
  const nome=document.getElementById('nome'),msg=document.getElementById('msg'),bt=document.getElementById('enviar');
- const dado={nome:nome.value.trim(),recado:msg.value.trim(),site:document.getElementById('site').value};
+ const dado={nome:nome.value.trim(),recado:msg.value.trim(),site:document.getElementById('tbb_hp').value};
  if(!MURAL_URL){const r=ler();r.push({n:dado.nome,m:dado.recado,d:new Date().toLocaleDateString('pt-BR')});
   try{ls&&ls.setItem(KEY,JSON.stringify(r.slice(-30)))}catch(x){}msg.value='';mostra();st.textContent='Prévia: recado salvo só neste navegador.';return}
  bt.disabled=true;st.textContent='enviando...';

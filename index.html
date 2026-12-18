@@ -447,11 +447,13 @@ function rota(){
 addEventListener('hashchange',rota);rota();
 
 /* entrevistas (YouTube, via Apps Script) */
+/* ENTREVISTAS FIXAS: aparecem sempre. Para acrescentar, cole o código do vídeo (o que vem depois de v= no link). */
+const FIXAS=['Vh3hsk5rYzI','Zd7X-_oozS0','9HDWD60WGzk','r5QL0D7CT3w'];
 {
  const box=document.getElementById('videos'),fil=document.getElementById('filtros');
  let lista=[],atual='todas';
  const card=v=>`<article class="video"><div class="tela"><button type="button" data-id="${esc(v.id)}" aria-label="Assistir: ${esc(v.titulo)}"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy"></button></div>
-  <div class="info"><b>${esc(v.titulo)}</b>${esc(v.pessoa)} &middot; canal: ${esc(v.canal)} &middot; ${fmt(v.data)}<br><a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" rel="noopener">ver no YouTube</a></div></article>`;
+  <div class="info"><b>${esc(v.titulo)}</b>${esc(v.pessoa)} &middot; canal: ${esc(v.canal)}${v.data?' &middot; '+fmt(v.data):''}<br><a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" rel="noopener">ver no YouTube</a></div></article>`;
  const desenhaV=()=>{const l=atual==='todas'?lista:lista.filter(v=>v.pessoa===atual);
   box.innerHTML=l.length?l.map(card).join(''):'<p class="small">Nenhuma entrevista por aqui ainda. Volte em breve!</p>';
   fil.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===atual))};
@@ -461,8 +463,14 @@ addEventListener('hashchange',rota);rota();
  box.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;
   const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.id)+'?autoplay=1';
   f.title='Entrevista';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)});
- if(MURAL_URL){fetch(MURAL_URL+'?tipo=entrevistas').then(r=>r.json()).then(j=>{lista=(j&&Array.isArray(j.entrevistas))?j.entrevistas:[];desenhaF();desenhaV()}).catch(()=>{lista=[];desenhaV()})}
- else{lista=[];desenhaV()}
+ const PESSOAS=['Quinn Shephard','Sara Boustany','Kristina Bogic','Geena Meszaros','Shirley Chen','Sofia Wylie'];
+ const quem=t=>PESSOAS.find(p=>t.toLowerCase().includes(p.toLowerCase()))||'Elenco';
+ /* título e canal das fixas vêm do noembed (oEmbed do YouTube); sem ele, aparece um título genérico */
+ const fixas=FIXAS.map(id=>fetch('https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id))
+  .then(r=>r.json()).then(o=>({id,titulo:o.title||'Entrevista em vídeo',canal:o.author_name||'YouTube',pessoa:quem((o.title||'')+' '+(o.author_name||'')),data:''}))
+  .catch(()=>({id,titulo:'Entrevista em vídeo',canal:'YouTube',pessoa:'Elenco',data:''})));
+ const daPlanilha=MURAL_URL?fetch(MURAL_URL+'?tipo=entrevistas').then(r=>r.json()).then(j=>(j&&Array.isArray(j.entrevistas))?j.entrevistas:[]).catch(()=>[]):Promise.resolve([]);
+ Promise.all([Promise.all(fixas),daPlanilha]).then(([f,pl])=>{const ids=new Set(f.map(v=>v.id));lista=f.concat(pl.filter(v=>!ids.has(v.id)));desenhaF();desenhaV()});
 }
 
 /* pix copia e cola */

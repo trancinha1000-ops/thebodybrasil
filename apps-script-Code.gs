@@ -11,8 +11,8 @@
  *  O site lê esse endereço e monta o mural.
  *  5. Busca entrevistas no YouTube (aba "entrevistas") para a seção Entrevistas do site.
  *     Precisa do serviço "YouTube Data API v3" ativado no editor (veja LEIAME).
- *  4. Recebe os recados do livro de visitas na aba "recados". Cada recado só
- *     aparece no site depois que você marca a caixa "aprovado".
+ *  4. Recebe os recados do livro de visitas na aba "recados". Eles já entram aprovados
+ *     e aparecem no site na hora, menos os que têm palavrão ou link (esses esperam você).
  *
  * Instalação: veja LEIAME.md, na mesma pasta.
  */
@@ -70,6 +70,12 @@ const COLS_MANUAIS = ['data', 'titulo', 'texto', 'link', 'fonte', 'mostrar', 'se
 const ABA_RECADOS = 'recados';
 const COLS_RECADOS = ['data', 'nome', 'recado', 'aprovado'];
 const MAX_RECADOS_POR_HORA = 30; // trava contra spam
+const RECADOS_AUTOMATICO = true;   // true = recado aparece no site na hora (sem precisar marcar "aprovado")
+// Recados com estas palavras, ou com links, entram SEM aprovação, para você revisar.
+const PALAVRAS_BLOQUEADAS = [
+  'porra', 'caralho', 'puta', 'buceta', 'viado', 'arrombad', 'vagabund', 'piranha', 'fdp', 'filho da puta',
+  'cuzao', 'cuzão', 'merda', 'vadia', 'macaco', 'retardad', 'nazista', 'pix', 'whatsapp', 'telegram', 'onlyfans'
+];
 const MAX_RECADOS_NO_SITE = 30;
 const CAIXAS = ['mostrar', 'sensivel', 'aprovado'];
 const ABA_ENTREVISTAS = 'entrevistas';
@@ -282,9 +288,10 @@ function doPost(e) {
     while (n > 1 && colA[n - 1][0] === '') n--;
     const linha = n + 1;
     if (linha > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);
-    sh.getRange(linha, 1, 1, 4).setValues([[new Date(), nome, recado, false]]);
+    sh.getRange(linha, 1, 1, 4).setValues([[new Date(), nome, recado, RECADOS_AUTOMATICO && !suspeito_(nome + ' ' + recado)]]);
     sh.getRange(linha, 4).insertCheckboxes();
     cache.put('recados_hora', String(conta + 1), 3600);
+    cache.remove('recados');
     ok = true;
   } catch (err) {
     console.warn('Recado recusado: ' + err);
@@ -335,6 +342,12 @@ function leFeed_(url) {
 function relevante_(titulo) {
   const t = String(titulo).toLowerCase();
   return t.indexOf('the body') > -1 && PALAVRAS.some(p => t.indexOf(p) > -1);
+}
+
+function suspeito_(texto) {
+  const t = String(texto).toLowerCase();
+  if (/https?:|www\.|\.com|@\w/.test(t)) return true;
+  return PALAVRAS_BLOQUEADAS.some(p => t.indexOf(p) > -1);
 }
 
 function resposta_(ok) {

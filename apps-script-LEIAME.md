@@ -40,7 +40,8 @@ e ignora envios de robôs com um campo escondido.
 - **Post escrito à mão**: na aba `manuais`, preencha uma linha nova (data, título, texto, link e fonte opcionais) e marque `mostrar`.
 - **Revisar tudo antes de publicar**: no `Code.gs`, troque `MOSTRAR_AUTOMATICO = true` por `false`. As notícias novas entram ocultas até você marcar.
 - **Mudar fontes ou palavras do filtro**: edite as listas `FEEDS` e `PALAVRAS` no topo do `Code.gs`.
-- **Aprovar um recado**: na aba `recados`, marque `aprovado`. Ele aparece no site na hora.
+- **Recados**: entram já aprovados e aparecem no site na hora. Os que têm palavrão ou link entram com `aprovado` desmarcado, para você revisar. A lista fica em `PALAVRAS_BLOQUEADAS`; para voltar a aprovar tudo à mão, troque `RECADOS_AUTOMATICO = true` por `false`.
+- **Esconder um recado**: desmarque `aprovado` ou apague a linha.
 - **Atualizar na hora**: no editor do Apps Script, execute `atualizar`.
 
 ## Se você mudar o código depois
@@ -53,3 +54,27 @@ Assim o URL `/exec` continua o mesmo e o site não precisa mudar.
 - Só funciona com o site hospedado (GitHub Pages ou o seu domínio). Na prévia do Claude o navegador bloqueia a busca, então lá aparecem só os posts fixos.
 - O filtro procura "the body" junto com "netflix", nome do elenco ou "temporada" no título. Uma notícia ou outra pode escapar ou entrar errada; por isso existe a caixa `mostrar`.
 - A cota gratuita do Google sobra para isso (4 buscas por dia).
+
+## Entrevistas (YouTube)
+
+O script procura no YouTube, de 6 em 6 horas, entrevistas e podcasts com as pessoas da lista
+`ENTREVISTAS` (hoje: Quinn Shephard, Sara Boustany e Kristina Bogic) e guarda na aba `entrevistas`.
+Só entra vídeo que cita o nome da pessoa no título ou na descrição e que o dono deixou incorporar.
+Além disso, o canal precisa estar na lista `CANAIS_CONFIAVEIS` ou ter pelo menos `MIN_INSCRITOS`
+(100 mil) inscritos e postar em entretenimento, cinema, pessoas ou notícias. O YouTube não informa
+o selo de verificado pela API, então essa é a forma de deixar só canais grandes e de imprensa.
+O site mostra o player do próprio YouTube, com o nome do canal. Nenhum vídeo é baixado.
+
+Ativar (uma vez):
+1. No editor do Apps Script, cole o `Code.gs` novo e salve.
+2. Na barra da esquerda, clique no **+** ao lado de **Serviços**, escolha **YouTube Data API v3** e clique em **Adicionar**.
+3. Escolha a função **configurarEntrevistas** e clique em **Executar**. Autorize o acesso ao YouTube.
+4. **Implantar > Gerenciar implantações >** lápis **> Versão: Nova versão > Implantar**.
+
+No dia a dia:
+- **Esconder um vídeo**: desmarque `mostrar` na aba `entrevistas`.
+- **Adicionar um vídeo à mão**: numa linha vazia da aba `entrevistas`, escreva o nome em `pessoa` e cole o link do YouTube em `link`. Rode `atualizarEntrevistas` (ou espere até 6 horas) e o script completa o resto.
+- **Buscar de novo agora**: rode `atualizarEntrevistas`. O registro de execução mostra quantos vídeos achou para cada pessoa; se der problema, aparece uma mensagem em vermelho.
+- **Liberar um canal**: acrescente o nome exato do canal em `CANAIS_CONFIAVEIS`. Salve e reimplante.
+- **Acrescentar uma pessoa**: no topo do `Code.gs`, copie uma linha de `ENTREVISTAS` e troque o nome. Salve e reimplante.
+- A cota grátis do YouTube é de 10 mil unidades por dia; o script usa umas 2.400.

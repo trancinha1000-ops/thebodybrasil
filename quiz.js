@@ -11,83 +11,83 @@ window.TBBQuiz=(()=>{
 const ARROBA='@the_bodybrasil',SITE='https://thebodybrasil.com.br/';
 const PERSONAGENS={
  anya:{n:'Anya',s:'Anya Butler',e:'a capitã da auréola torta',t:['líder','popular','dividida'],
-  x:'Todo mundo olha quando você chega, e a sua pose não falha nunca. Por dentro é uma guerra santa entre o que esperam de você e o que você quer de verdade. Só quem chega bem perto percebe.',
+  x:'Você chega e o rolê ajeita a postura. Por fora, plena. Por dentro, 47 abas abertas e uma guerra santa entre o que esperam de você e o que você quer de verdade. Pode descer do altar um pouquinho, tá?',
   d:'elise',f:'99% anjo, 1% não me pergunte'},
  elise:{n:'Elise',s:'Elise Zakaria',e:'língua afiada, coração leal',t:['leal','intensa','sem medo de sentir'],
-  x:'Quem não te conhece acha que você morde. Quem conhece sabe que você atravessaria o inferno de salto por quem ama. Você fala o que pensa, sente até o fim e não pede desculpa por isso.',
-  d:'anya',f:'mexeu com a minha amiga, mexeu comigo'},
+  x:'Quem não te conhece acha que você morde. Quem conhece tem certeza, mas sabe que você atravessa o inferno de salto por quem ama. Sente tudo até o talo, fala o que pensa e não vai pedir desculpa. Nem deve.',
+  d:'anya',f:'mexeu com a minha amiga, corre'},
  lisbeth:{n:'Lisbeth',s:'Lisbeth Anderson',e:'a novata que veio para ficar',t:['racional','determinada','misteriosa'],
-  x:'Você já ficou do lado de fora, ouvindo a festa pela porta. Aí decidiu que ia entrar. Cabeça fria, olho aberto e um plano para cada noite. No fundo, você só quer um lugar que seja seu.',
+  x:'Você já ouviu a festa do lado de fora da porta. Aí decidiu que ia entrar, e entrou. Cabeça fria, print salvo e plano pra cada noite. No fundo, você só quer um lugar que seja seu. Mas isso a gente não conta.',
   d:'leo',f:'cheguei agora e já sei de tudo'},
  maddie:{n:'Maddie',s:'Maddie Delaney',e:'a amiga que todo mundo merece',t:['doce','honesta','cuidadosa'],
-  x:'Quando as luzes se apagam, é a sua mão que todo mundo procura. Você cuida, escuta e fala a verdade com carinho. Lembrete: até anjo da guarda precisa de colo.',
-  d:'grace',f:'se ouvir um barulho, me liga'},
+  x:'É pra você que ligam às 3 da manhã, e você atende. Cuida, escuta e fala a real sem humilhar ninguém. Só tem um detalhe, gata: anjo da guarda também precisa de colo. E de dormir.',
+  d:'grace',f:'avisa quando chegar em casa'},
  grace:{n:'Grace',s:'Grace Franklin',e:'santa até prova em contrário',t:['devota','gentil','surpreendente'],
-  x:'Você segue as regras, sorri e diz amém. Todo mundo acha que já te entendeu, e você deixa achar. Quem é quietinha assim sempre tem uma história que ainda não contou.',
+  x:'Você sorri, diz amém e todo mundo acha que já te entendeu. Deixa acharem. Quietinha desse jeito, você tem pelo menos três histórias que fariam o grupo cair da cadeira. A gente espera o seu tempo.',
   d:'maddie',f:'rezo por você (e sei o que você fez)'},
  bailey:{n:'Bailey',s:'Bailey Bradley',e:'a gêmea que acredita',t:['prática','decidida','intuitiva'],
-  x:'Você sabe a hora, o lugar e quem está atrasada. É pé no chão até a noite em que sente uma coisa que não dá para explicar. Você viu, você sabe, e ninguém te convence do contrário.',
+  x:'Você sabe a hora, o endereço e quem tá mentindo que já saiu de casa. Pé no chão, até sentir aquela coisa que não dá pra explicar. Aí esquece: você viu, você sabe, e ninguém te tira isso da cabeça.',
   d:'brit',f:'eu sei o que eu vi'},
  brit:{n:'Brit',s:'Brit Bradley',e:'a gêmea que duvida',t:['cética','sensível','precavida'],
-  x:'Sua cabeça já pensou em tudo que pode dar errado, em ordem alfabética. Você não acredita em fantasma, mas dorme de luz acesa. E não larga a sua dupla por nada.',
-  d:'bailey',f:'tá, mas cadê a prova?'},
+  x:'Você já pensou em tudo que pode dar errado, em ordem alfabética. Não acredita em fantasma, mas dorme de luz acesa, por via das dúvidas. Cobra prova de tudo e não larga a sua dupla por nada.',
+  d:'bailey',f:'tá, mas cadê o print?'},
  claire:{n:'Claire',s:'Claire',e:'linda, livre e sem filtro',t:['confiante','despreocupada','sem filtro'],
-  x:'O mundo pode estar acabando e você está retocando o gloss. Fala o que todo mundo pensou, ri na hora errada e não esconde quando gosta de alguém. Vergonha? Não conhece.',
-  d:'katie',f:'desculpa o atraso, eu estava linda'},
+  x:'O mundo acabando e você retocando o gloss. Fala o que todo mundo pensou, ri na hora errada e, quando gosta de alguém, o rolê inteiro fica sabendo. Vergonha? Nunca foi apresentada.',
+  d:'katie',f:'desculpa o atraso, eu tava linda'},
  katie:{n:'Katie',s:'Katie Fraser',e:'a calma no meio do apocalipse',t:['engraçada','sarcástica','cética'],
-  x:'Todo mundo gritando, vela caindo, e você de camiseta larga perguntando se já pode ir embora. Seu humor é seco, seu bom senso é raro, e o grupo não sobreviveria sem você.',
-  d:'claire',f:'gente, é só o vento'},
+  x:'Todo mundo gritando, vela caindo, e você de camiseta larga perguntando se já pode ir embora. Humor seco, bateria social em 4% e o único neurônio funcionando do grupo. Sem você, ninguém voltava vivo.',
+  d:'claire',f:'gente, já deu, né?'},
  olivia:{n:'Olivia',s:'Olivia',e:'o maior coração do time',t:['emotiva','carinhosa','sonhadora'],
-  x:'Você sente tudo no volume máximo: ri, chora e faz as pazes na mesma tarde. Se importa muito com o que pensam de você. Então anota aí: pensam que você é um amor.',
-  d:'maddie',f:'chorei, mas foi de emoção'},
+  x:'Você sente tudo no volume máximo: ri, chora, bloqueia, desbloqueia e faz as pazes na mesma tarde. E ainda perde o sono pensando no que acham de você. Então anota aí: acham você um amor.',
+  d:'maddie',f:'chorei, mas já passou (mentira)'},
  leo:{o:1,n:'Leo',s:'Leo Anderson',e:'o inocente que vê tudo',t:['inocente','observador','de muita fé'],
-  x:'Ninguém repara em você no canto da sala, e é assim que você descobre os segredos. Você acredita em milagre, sente quando tem algo no ar e guarda tudo no seu caderno.',
-  d:'lisbeth',f:'eu não estava espiando, eu estava rezando'},
+  x:'Ninguém repara em você no canto, e é por isso que você sabe de tudo. Tem cara de quem não faria mal a uma mosca, fé pra dar e vender e material suficiente pra derrubar o rolê inteiro. Que Deus te segure.',
+  d:'lisbeth',f:'eu não tava espiando, eu tava rezando'},
  franklin:{o:1,n:'Padre Franklin',s:'Padre Franklin',e:'o último sensato da paróquia',t:['justo','sensato','paciente'],
-  x:'Enquanto a cidade corre com tochas, você pede para todo mundo sentar e explicar direito. Escuta os dois lados, desconfia da pressa e carrega segredos que não são seus.',
-  d:'grace',f:'uma de cada vez, por favor'}
+  x:'Todo mundo com a tocha na mão e você pedindo pra sentar e explicar direito. Ouve os dois lados, não cai em corrente de grupo e guarda segredo que nem era pra saber. Cansa ser a pessoa adulta do rolê, né?',
+  d:'grace',f:'uma surtada de cada vez, por favor'}
 };
 const PERGUNTAS=[
- {q:'Sexta à noite. Cadê você?',r:[
-  {t:'Na festa que eu mesma organizei',p:['anya','claire','elise']},
-  {t:'No telefone até a mãe mandar desligar',p:['bailey','brit','olivia']},
-  {t:'Filme, pipoca e cama cedo',p:['maddie','katie','franklin']},
-  {t:'No quarto, no meu mundinho',p:['leo','grace','lisbeth']}]},
- {q:'Chegou uma menina nova no time. E aí?',r:[
-  {t:'Viro amiga dela no primeiro dia',p:['olivia','maddie','grace']},
-  {t:'Observo antes de confiar',p:['brit','elise','katie']},
-  {t:'Descubro tudo sobre ela até o recreio',p:['lisbeth','claire','leo']},
-  {t:'Explico como as coisas funcionam aqui',p:['franklin','bailey','anya']}]},
- {q:'Sua amiga fez besteira. Você...',r:[
-  {t:'Protege ela, aconteça o que acontecer',p:['elise','lisbeth','anya']},
-  {t:'Fala na cara que foi mal',p:['claire','katie','brit']},
-  {t:'Chora junto com ela',p:['olivia','leo','maddie']},
-  {t:'Escuta os dois lados primeiro',p:['franklin','grace','bailey']}]},
- {q:'Falta um minuto para subir no palco. Você está...',r:[
-  {t:'Conferindo se está todo mundo pronto',p:['bailey','anya','maddie']},
-  {t:'Fazendo piada para ninguém surtar',p:['katie','claire','elise']},
-  {t:'Quase chorando de nervoso',p:['brit','olivia','lisbeth']},
-  {t:'De olhos fechados, rezando baixinho',p:['grace','leo','franklin']}]},
- {q:'As luzes da escola piscam sozinhas. Você...',r:[
-  {t:'Sente um arrepio. Isso é um sinal',p:['leo','bailey','grace']},
-  {t:'Procura o interruptor',p:['katie','brit','franklin']},
-  {t:'Aproveita e inventa uma lenda',p:['elise','lisbeth','claire']},
-  {t:'Finge que não está com medo',p:['anya','olivia','maddie']}]},
- {q:'O que não pode faltar na sua mochila?',r:[
-  {t:'Gloss e espelhinho',p:['claire','anya','elise']},
-  {t:'Agenda com tudo anotado',p:['bailey','brit','franklin']},
-  {t:'Bala para dividir com todo mundo',p:['maddie','olivia','grace']},
-  {t:'Fone de ouvido e um caderninho',p:['leo','katie','lisbeth']}]},
- {q:'Escolha sua fantasia de Halloween',r:[
-  {t:'Anjo, com asa e muito glitter',p:['grace','anya','olivia']},
+ {q:'Sexta à noite. Cadê a senhora?',r:[
+  {t:'No rolê que eu mesma inventei',p:['anya','claire','elise']},
+  {t:'Fofocando em áudio de 9 minutos',p:['bailey','brit','olivia']},
+  {t:'De pijama às 21h, sem culpa',p:['maddie','katie','franklin']},
+  {t:'Sumida. Não me procurem',p:['leo','grace','lisbeth']}]},
+ {q:'Chegou menina nova no rolê. E aí?',r:[
+  {t:'Já é minha melhor amiga',p:['olivia','maddie','grace']},
+  {t:'Pé atrás até segunda ordem',p:['brit','elise','katie']},
+  {t:'Em 10 minutos já achei até o ex',p:['lisbeth','claire','leo']},
+  {t:'Passo as regras da casa. Tem regra',p:['franklin','bailey','anya']}]},
+ {q:'Sua amiga fez merda. Você...',r:[
+  {t:'Nego tudo até o fim por ela',p:['elise','lisbeth','anya']},
+  {t:'Falo na cara: foi feio, gata',p:['claire','katie','brit']},
+  {t:'Choro mais que ela',p:['olivia','leo','maddie']},
+  {t:'Ouço os dois lados. Com print',p:['franklin','grace','bailey']}]},
+ {q:'Um minuto pra subir no palco. Você tá...',r:[
+  {t:'Contando cabeça: falta quem?',p:['bailey','anya','maddie']},
+  {t:'Fazendo piada pra ninguém surtar',p:['katie','claire','elise']},
+  {t:'Surtando. Em silêncio, mas surtando',p:['brit','olivia','lisbeth']},
+  {t:'Negociando com Deus',p:['grace','leo','franklin']}]},
+ {q:'A luz começa a piscar sozinha. Você...',r:[
+  {t:'Arrepiei. Isso é um sinal',p:['leo','bailey','grace']},
+  {t:'Gente, é a fiação',p:['katie','brit','franklin']},
+  {t:'Invento uma lenda e assusto geral',p:['elise','lisbeth','claire']},
+  {t:'“Tô ótima” (não tô)',p:['anya','olivia','maddie']}]},
+ {q:'O que nunca falta na sua bolsa?',r:[
+  {t:'Gloss. O resto a gente resolve',p:['claire','anya','elise']},
+  {t:'Carregador, remédio e plano B',p:['bailey','brit','franklin']},
+  {t:'Lanchinho pra salvar as amigas',p:['maddie','olivia','grace']},
+  {t:'Fone, pra fingir que não ouvi',p:['leo','katie','lisbeth']}]},
+ {q:'Halloween. Você vai de quê?',r:[
+  {t:'Anjo. A ironia é de graça',p:['grace','anya','olivia']},
   {t:'Diabinha, óbvio',p:['elise','claire','lisbeth']},
-  {t:'Dupla combinando com a amiga',p:['brit','bailey','maddie']},
-  {t:'Lençol com dois furos e pronto',p:['katie','leo','franklin']}]},
- {q:'O que mais falam de você?',r:[
-  {t:'Que eu nasci para liderar',p:['anya','bailey','claire']},
-  {t:'Que eu sou sincera até demais',p:['elise','katie','brit']},
-  {t:'Que eu cuido de todo mundo',p:['franklin','maddie','olivia']},
-  {t:'Que eu sei mais do que conto',p:['lisbeth','grace','leo']}]}
+  {t:'Dupla com a amiga, ou nem vou',p:['brit','bailey','maddie']},
+  {t:'Lençol com dois furos e tchau',p:['katie','leo','franklin']}]},
+ {q:'O que mais falam de você pelas costas?',r:[
+  {t:'Que eu mando em todo mundo',p:['anya','bailey','claire']},
+  {t:'Que eu não tenho filtro nenhum',p:['elise','katie','brit']},
+  {t:'Que eu sou a mãe do grupo',p:['franklin','maddie','olivia']},
+  {t:'Que eu sei demais. E sei mesmo',p:['lisbeth','grace','leo']}]}
 ];
 function calcula(resp){
  const pts={},ult={};for(const k in PERSONAGENS){pts[k]=0;ult[k]=[]}
@@ -110,8 +110,8 @@ const noAr=/(^|\.)thebodybrasil\.com\.br$|\.github\.io$/.test(location.hostname)
 const telefone=(visor,teclas)=>`<div class="flip"><div class="flip-tampa strass-rosa"><div class="flip-in"><span class="flip-som" aria-hidden="true"></span><div class="visor">${visor}</div></div></div>
  <div class="flip-dobra strass" aria-hidden="true"></div><div class="flip-base strass-rosa"><div class="flip-in">${teclas}</div></div></div>`;
 function inicio(){
- cx.innerHTML=telefone(`<div class="v-topo"><span>TBB</span><span>31/10/2004</span></div><p class="v-msg">1 nova mensagem</p><h2 class="v-q" tabindex="-1">Descubra quem é você em The Body</h2><p class="v-sub">${Q.length} perguntas. Leva um minutinho.</p>`,
- `<button class="gel comeca" type="button" data-a="comeca">Abrir mensagem</button><p class="small flip-nota">Sem cadastro. Suas respostas ficam só neste aparelho.</p>`)}
+ cx.innerHTML=telefone(`<div class="v-topo"><span>TBB</span><span>31/10/2004</span></div><p class="v-msg">1 nova mensagem</p><h2 class="v-q" tabindex="-1">Quem é você em The Body?</h2><p class="v-sub">${Q.length} perguntas, zero piedade.</p>`,
+ `<button class="gel comeca" type="button" data-a="comeca">Abrir mensagem</button><p class="small flip-nota">Sem cadastro. Suas respostas morrem neste aparelho.</p>`)}
 function pergunta(){
  const i=resp.length,q=Q[i];
  cx.innerHTML=telefone(`<div class="v-topo"><span>${i+1} de ${Q.length}</span><span class="sinal" aria-hidden="true">${Q.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span></div><h2 class="v-q" tabindex="-1">${q.q}</h2>`,
@@ -120,17 +120,17 @@ function pergunta(){
 let arquivo=null;
 function resultado(id){
  const g=P[id],link=SITE+'quiz-'+id,seu=meu===id,img=`quiz-${id}.jpg`;
- const msg=`Eu sou ${art(g)} em The Body: ${g.e}. E você?`;
+ const msg=`Eu sou ${art(g)} em The Body: ${g.e}. Me senti ${g.o?'exposto':'exposta'}. Tirou quem?`;
  cx.innerHTML=`<div class="res"><div class="res-cab"><p class="rotulo">${seu?'resultado: você é':'quem te mandou o link é'} ${g.o?'o':'a'}</p><h2 class="brilho rosa" tabindex="-1">${g.n}</h2><p class="res-e">${g.e}</p></div>
  <img class="res-img" src="${img}" width="1080" height="1920" alt="Cartão do resultado: ${g.n}, ${g.e}. ${ARROBA}">
  <div class="res-acoes">${seu?`<div class="botoes"><button class="gel" type="button" data-a="partilha">Compartilhar</button><a class="vid" href="${img}" data-via="imagem" download="eu-sou-${id}-the-body-brasil.jpg">Baixar imagem</a></div>
   <div class="botoes"><a class="vid" data-via="whatsapp" href="https://wa.me/?text=${encodeURIComponent(msg+' '+link)}" target="_blank" rel="noopener">WhatsApp</a><a class="vid" data-via="x" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(msg+' '+ARROBA)}&url=${encodeURIComponent(link)}" target="_blank" rel="noopener">X</a><button class="vid" type="button" data-a="copia">Copiar link</button></div>
-  <p class="small">Nos stories: poste a imagem e cole o link no adesivo de link.</p>${noAr?'':'<p class="small">Nesta prévia, compartilhar e baixar ficam desligados. No site eles funcionam.</p>'}`
-  :`<p class="res-chama">E você, quem seria?</p><div class="botoes"><button class="gel" type="button" data-a="comeca">Fazer o quiz</button></div>`}
+  <p class="small">Nos stories: posta a imagem, cola o link na figurinha e marca ${ARROBA} que a gente reposta.</p>${noAr?'':'<p class="small">Nesta prévia, compartilhar e baixar ficam desligados. No site eles funcionam.</p>'}`
+  :`<p class="res-chama">E você, vai encarar?</p><div class="botoes"><button class="gel" type="button" data-a="comeca">Fazer o quiz</button></div>`}
   <p class="small" id="quiz-st" role="status"></p></div>
  <div class="res-txt"><p class="res-x">${g.x}</p><ul class="chips">${g.t.map(t=>`<li>${t}</li>`).join('')}</ul>
-  <dl><dt>Seu subnick seria</dt><dd>~*${g.f}*~</dd><dt>Sua dupla na série</dt><dd>${P[g.d].n}, ${P[g.d].e}</dd></dl>
-  <div class="botoes">${seu?'<button class="vid" type="button" data-a="comeca">Refazer o quiz</button>':''}<a class="vid" href="${id}" data-rota="personagem-${id}">Conheça ${art(g)}</a></div></div></div>`;
+  <dl><dt>Seu subnick seria</dt><dd>~*${g.f}*~</dd><dt>Sua dupla no caos</dt><dd>${P[g.d].n}, ${P[g.d].e}</dd></dl>
+  <div class="botoes">${seu?'<button class="vid" type="button" data-a="comeca">Não aceito, quero refazer</button>':''}<a class="vid" href="${id}" data-rota="personagem-${id}">Conheça ${art(g)}</a></div></div></div>`;
  /* deixa a imagem pronta, porque o iPhone só abre a janela de compartilhar logo após o toque */
  arquivo=null;if(seu)fetch(img).then(r=>r.ok?r.blob():null).then(b=>{if(b)arquivo=new File([b],`eu-sou-${id}.jpg`,{type:'image/jpeg'})}).catch(()=>{});
  cx.dataset.msg=msg;cx.dataset.link=link;if(foco)cx.querySelector('h2').focus({preventScroll:true})}
@@ -138,7 +138,7 @@ function resultado(id){
 const conta=(ev,nome)=>{try{window.goatcounter.count({path:ev,title:nome,event:true})}catch(e){}};
 const contaPartilha=via=>{conta('quiz-compartilhou','Quiz: compartilhou');conta('quiz-compartilhou-'+via,'Quiz: compartilhou por '+via)};
 const avisa=t=>{const s=document.getElementById('quiz-st');if(s)s.textContent=t};
-async function copia(){try{await navigator.clipboard.writeText(cx.dataset.link);contaPartilha('link');avisa('Link copiado! Agora é só colar.')}catch(e){avisa('Copie o link: '+cx.dataset.link)}}
+async function copia(){try{await navigator.clipboard.writeText(cx.dataset.link);contaPartilha('link');avisa('Link copiado! Joga no grupo.')}catch(e){avisa('Copie o link: '+cx.dataset.link)}}
 async function partilha(){
  const {msg,link}=cx.dataset;
  try{const f=arquivo&&{files:[arquivo],text:msg+' '+link};

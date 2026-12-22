@@ -67,3 +67,15 @@ Links antigos com # (ex.: /#elenco) continuam funcionando e são levados ao ende
 3. No Registro.br, em DNS, crie um registro TXT para `thebodybrasil.com.br` com esse texto. Volte ao Search Console e clique em "Verificar" (pode levar algumas horas).
 4. No menu "Sitemaps", envie `https://thebodybrasil.com.br/sitemap.xml`.
 5. Em "Inspeção de URL", cole o endereço de cada página principal e clique em "Solicitar indexação".
+
+## Quiz "Quem é você em The Body?"
+- `quiz.js` — perguntas, textos dos resultados e funcionamento; `quiz.css` — visual do celular de flip
+- `quiz.html` — página do quiz (thebodybrasil.com.br/quiz)
+- `quiz-anya.html`, `quiz-elise.html`... — página de cada resultado, usada no link compartilhado. São geradas, não edite à mão.
+- `quiz-anya.jpg`... — cartão de stories (1080x1920); `og-quiz-anya.jpg`... — imagem que aparece junto do link no WhatsApp e no X
+- Para mudar um texto ou pergunta, edite o `quiz.js`. Se mudar o nome ou a frase de um resultado, a imagem do cartão também precisa ser refeita.
+- Eventos no GoatCounter: `quiz-comecou`, `quiz-terminou`, `quiz-compartilhou` (total) e `quiz-compartilhou-celular`, `-whatsapp`, `-x`, `-link`, `-imagem` (por botão).
+- No GoatCounter, os acessos a /quiz-anya, /quiz-elise etc. mostram os resultados mais vistos.
+
+## Personagens novas (dezembro)
+- `bailey`, `brit`, `claire`, `katie`, `olivia`, `leo` e `franklin`: página `.html` (gerada), retrato `.webp` e imagem de link `og-*.jpg`. Os textos ficam na lista `garotas` do `index.html`.
